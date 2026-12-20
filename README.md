@@ -20,9 +20,7 @@ Data Structures and Algorithms (DSA) Final Project
 
 ## Video Presentation
 
-[Watch the video presentation here](PASTE-YOUR-VIDEO-LINK-HERE)
-
-> (If the video file is in this repository, put its file name here instead.)
+[Watch the video presentation here](https://drive.google.com/file/d/1KeE5rAY6bWB5obG2Qwv1k_1Dx-71st0y/view?usp=sharing)
 
 ## About the Project
 
