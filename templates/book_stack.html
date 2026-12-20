@@ -1,0 +1,1040 @@
+
+{% extends "base.html" %}
+
+{% block title %}Book Stack | BookStack{% endblock %}
+
+{% block content %}
+
+<div class="book-stack-page">
+
+
+    
+    <section class="page-header">
+
+        <div class="page-heading">
+
+            <span class="page-eyebrow">
+                STACK MANAGEMENT
+            </span>
+
+            <h1>Returned Book Stack</h1>
+
+            <p>
+                Monitor, search, and inspect returned
+                books using the Last In, First Out principle.
+            </p>
+
+        </div>
+
+        <div class="page-header-actions">
+
+            <a href="{{ url_for('return_book') }}"
+               class="btn btn-outline">
+
+                <i data-lucide="book-plus"></i>
+                Return Book
+
+            </a>
+
+            <a href="{{ url_for('process_book') }}"
+               class="btn btn-primary">
+
+                <i data-lucide="book-check"></i>
+                Process Book
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    
+    
+    
+
+    <section class="stats-grid stack-stats-grid">
+
+
+        
+        <article class="stat-card stat-highlight">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon">
+                    <i data-lucide="layers"></i>
+                </div>
+
+            </div>
+
+            <h2 id="stack-page-size">0</h2>
+
+            <h3>Stack Size</h3>
+
+            <p>Books currently in the stack</p>
+
+        </article>
+
+
+        
+        <article class="stat-card">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon">
+                    <i data-lucide="archive"></i>
+                </div>
+
+            </div>
+
+            <h2 id="stack-page-capacity">15</h2>
+
+            <h3>Maximum Capacity</h3>
+
+            <p>Maximum number of books</p>
+
+        </article>
+
+
+        
+        <article class="stat-card">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon stat-success">
+                    <i data-lucide="book-plus"></i>
+                </div>
+
+            </div>
+
+            <h2 id="stack-page-remaining">15</h2>
+
+            <h3>Remaining Slots</h3>
+
+            <p>Available space for returned books</p>
+
+        </article>
+
+
+        
+        <article class="stat-card">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon">
+                    <i data-lucide="activity"></i>
+                </div>
+
+            </div>
+
+            <h2 id="stack-page-status">Empty</h2>
+
+            <h3>Stack Status</h3>
+
+            <p>Current condition of the stack</p>
+
+        </article>
+
+    </section>
+
+
+    
+    
+    
+
+    <div class="stack-layout">
+
+
+        
+        <div class="stack-controls">
+
+
+            
+            <section class="form-card">
+
+                <div class="card-header">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="gauge"></i>
+                        <h2>Stack Capacity</h2>
+
+                    </div>
+
+                    <span class="status-badge status-empty"
+                          id="stack-capacity-status">
+
+                        Empty
+
+                    </span>
+
+                </div>
+
+
+                <div class="capacity-info">
+
+                    <div class="capacity-number">
+
+                        <strong id="stack-capacity-current">
+                            0
+                        </strong>
+
+                        <span>/ 15 books</span>
+
+                    </div>
+
+                    <strong id="stack-capacity-percentage">
+                        0%
+                    </strong>
+
+                </div>
+
+
+                
+                <div class="progress-track"
+                     id="stack-capacity-progress"
+                     role="progressbar"
+                     aria-label="Stack capacity"
+                     aria-valuemin="0"
+                     aria-valuemax="15"
+                     aria-valuenow="0">
+
+                    <div class="progress-fill"
+                         id="stack-capacity-fill"
+                         style="width: 0%;">
+
+                    </div>
+
+                </div>
+
+                <p class="capacity-description">
+
+                    <span id="stack-capacity-remaining">
+                        15
+                    </span>
+
+                    remaining slots
+
+                </p>
+
+
+                
+                <div class="warning-notice"
+                     id="stack-overflow-warning"
+                     hidden>
+
+                    <i data-lucide="alert-triangle"></i>
+
+                    <div>
+
+                        <strong>Stack Full</strong>
+
+                        <p>
+                            The stack has reached its
+                            maximum capacity of 15 books.
+                            Process a book before adding
+                            another returned book.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                
+                <div class="info-notice"
+                     id="stack-underflow-warning">
+
+                    <i data-lucide="info"></i>
+
+                    <div>
+
+                        <strong>Stack Empty</strong>
+
+                        <p>
+                            There are no returned books
+                            available to inspect or process.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            
+            <section class="form-card">
+
+                <div class="section-heading">
+
+                    <i data-lucide="settings-2"></i>
+                    <h2>Stack Operations</h2>
+
+                </div>
+
+                <p class="section-description">
+
+                    Inspect and search returned books
+                    without changing their arrangement.
+
+                </p>
+
+
+                
+                <a href="{{ url_for('return_book') }}"
+                   class="stack-operation-button">
+
+                    <div class="operation-icon">
+
+                        <i data-lucide="book-plus"></i>
+
+                    </div>
+
+                    <div class="operation-description">
+
+                        <h3>PUSH</h3>
+
+                        <p>Add a newly returned book</p>
+
+                    </div>
+
+                    <i data-lucide="chevron-right"></i>
+
+                </a>
+
+
+                
+                <button type="button"
+                        class="stack-operation-button"
+                        id="peek-stack-button"
+                        disabled>
+
+                    <div class="operation-icon">
+
+                        <i data-lucide="eye"></i>
+
+                    </div>
+
+                    <div class="operation-description">
+
+                        <h3>PEEK</h3>
+
+                        <p>View the topmost book</p>
+
+                    </div>
+
+                    <i data-lucide="chevron-right"></i>
+
+                </button>
+
+
+                
+                <a href="{{ url_for('process_book') }}"
+                   class="stack-operation-button">
+
+                    <div class="operation-icon">
+
+                        <i data-lucide="book-check"></i>
+
+                    </div>
+
+                    <div class="operation-description">
+
+                        <h3>POP</h3>
+
+                        <p>Process the topmost book</p>
+
+                    </div>
+
+                    <i data-lucide="chevron-right"></i>
+
+                </a>
+
+
+                
+                <div class="stack-operation-info">
+
+                    <div class="operation-icon">
+
+                        <i data-lucide="hash"></i>
+
+                    </div>
+
+                    <div class="operation-description">
+
+                        <h3>SIZE</h3>
+
+                        <p>Current number of books</p>
+
+                    </div>
+
+                    <strong id="stack-operation-size">
+                        0
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+            
+            <section class="form-card">
+
+                <div class="section-heading">
+
+                    <i data-lucide="search"></i>
+                    <h2>Search Stack</h2>
+
+                </div>
+
+                <p class="section-description">
+
+                    Find a returned book and determine
+                    its position within the stack.
+
+                </p>
+
+
+                <div class="form-group">
+
+                    <label for="stack-search-input">
+
+                        Book Title or Call Number
+
+                    </label>
+
+                    <div class="autocomplete-wrapper">
+
+                        <div class="input-wrapper">
+
+                            <i data-lucide="search"></i>
+
+                            <input type="search"
+                                   id="stack-search-input"
+                                   placeholder="Search within the stack..."
+                                   autocomplete="off"
+                                   aria-controls="stack-search-suggestions">
+
+                        </div>
+
+
+                        
+                        <div class="autocomplete-list"
+                             id="stack-search-suggestions"
+                             hidden>
+
+                            
+
+                        </div>
+
+                    </div>
+
+                    <small class="form-hint">
+
+                        Partial keywords and minor
+                        spelling mistakes are supported.
+
+                    </small>
+
+                </div>
+
+
+                
+                <div class="stack-search-result"
+                     id="stack-search-result"
+                     hidden>
+
+                    <div class="section-heading">
+
+                        <i data-lucide="check-circle"></i>
+                        <h3>Book Found</h3>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Book Title</span>
+
+                        <strong id="stack-result-title">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Call Number</span>
+
+                        <strong id="stack-result-call">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Category</span>
+
+                        <strong id="stack-result-category">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Position from Top</span>
+
+                        <strong id="stack-result-position">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Books Above</span>
+
+                        <strong id="stack-result-above">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-notice">
+
+                        <i data-lucide="info"></i>
+
+                        <p id="stack-result-message">
+
+                            The selected book is
+                            highlighted in the visual stack.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                
+                <div class="empty-state"
+                     id="stack-search-not-found"
+                     hidden>
+
+                    <i data-lucide="search-x"></i>
+
+                    <h3>Book Not Found</h3>
+
+                    <p>
+                        No matching book exists
+                        in the returned stack.
+                    </p>
+
+                </div>
+
+
+                <button type="button"
+                        class="btn btn-outline btn-block"
+                        id="clear-stack-search">
+
+                    <i data-lucide="rotate-ccw"></i>
+                    Clear Search
+
+                </button>
+
+            </section>
+
+
+            
+            <section class="form-card"
+                     id="peek-result-card"
+                     hidden>
+
+                <div class="card-header">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="eye"></i>
+                        <h2>PEEK Result</h2>
+
+                    </div>
+
+                    <span class="status-badge status-returned">
+                        TOP
+                    </span>
+
+                </div>
+
+
+                <div class="selected-book-header">
+
+                    <div class="book-cover-icon">
+
+                        <i data-lucide="book"></i>
+
+                    </div>
+
+                    <div class="selected-book-title">
+
+                        <span class="small-label">
+                            TOPMOST BOOK
+                        </span>
+
+                        <h3 id="peek-book-title">
+                            --
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>Book Number</span>
+
+                    <strong id="peek-book-number">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>Category</span>
+
+                    <strong id="peek-book-category">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>Call Number</span>
+
+                    <strong id="peek-book-call">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>Shelf Location</span>
+
+                    <strong id="peek-book-shelf">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>Date Returned</span>
+
+                    <strong id="peek-book-date">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>Time Returned</span>
+
+                    <strong id="peek-book-time">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="success-notice">
+
+                    <i data-lucide="check-circle"></i>
+
+                    <p>
+                        PEEK operation successful.
+                        No book was removed from the stack.
+                    </p>
+
+                </div>
+
+
+                <button type="button"
+                        class="btn btn-outline btn-block"
+                        id="close-peek-result">
+
+                    <i data-lucide="x"></i>
+                    Close PEEK Result
+
+                </button>
+
+            </section>
+
+        </div>
+
+
+        
+        <div class="stack-visual-column">
+
+
+            
+            <section class="form-card visual-stack-card">
+
+                <div class="card-header">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="layers"></i>
+                        <h2>Visual Book Stack</h2>
+
+                    </div>
+
+                    <span class="lifo-badge">
+                        LIFO
+                    </span>
+
+                </div>
+
+                <p class="section-description">
+
+                    The most recently returned book
+                    appears at the top of the stack.
+
+                </p>
+
+
+                
+                <div class="stack-visualization">
+
+
+                    
+                    <div class="stack-available-space"
+                         id="stack-available-space">
+
+                        <i data-lucide="arrow-down"></i>
+
+                        <strong id="stack-available-label">
+
+                            15 Available Slots
+
+                        </strong>
+
+                        <span>
+                            Newly returned books enter here
+                        </span>
+
+                    </div>
+
+
+                    
+                    <div class="stack-top-indicator">
+
+                        <span>TOP</span>
+
+                        <i data-lucide="arrow-down"></i>
+
+                        <small>
+                            Next book to process
+                        </small>
+
+                    </div>
+
+
+                    
+                    <div class="visual-stack-books"
+                         id="visual-stack-books">
+
+                        
+
+                        <div class="stack-empty-state">
+
+                            <i data-lucide="layers"></i>
+
+                            <h3>Stack is Empty</h3>
+
+                            <p>
+                                Returned books will
+                                appear here.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    
+                    <div class="stack-base"></div>
+
+
+                    
+                    <div class="stack-bottom-indicator">
+
+                        <span>BOTTOM</span>
+
+                        <small>
+                            Oldest remaining returned book
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                
+                <div class="info-notice">
+
+                    <i data-lucide="info"></i>
+
+                    <p>
+                        Only the topmost book can be
+                        removed through the POP operation.
+                        Searching does not change the
+                        order of the stack.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            
+            <section class="form-card">
+
+                <div class="section-heading">
+
+                    <i data-lucide="palette"></i>
+                    <h2>Book Category Legend</h2>
+
+                </div>
+
+                <p class="section-description">
+
+                    Book colors represent their
+                    assigned library categories.
+
+                </p>
+
+
+                <div class="category-legend-grid">
+
+
+                    <div class="category-legend-item">
+
+                        <span class="category-color
+                                     category-filipiniana"></span>
+
+                        <span>Filipiniana</span>
+
+                    </div>
+
+
+                    <div class="category-legend-item">
+
+                        <span class="category-color
+                                     category-reference"></span>
+
+                        <span>General Reference</span>
+
+                    </div>
+
+
+                    <div class="category-legend-item">
+
+                        <span class="category-color
+                                     category-nonfiction"></span>
+
+                        <span>General Circulation (Non-Fiction)</span>
+
+                    </div>
+
+
+                    <div class="category-legend-item">
+
+                        <span class="category-color
+                                     category-fiction"></span>
+
+                        <span>Fiction &amp; Literature</span>
+
+                    </div>
+
+
+                    <div class="category-legend-item">
+
+                        <span class="category-color
+                                     category-children"></span>
+
+                        <span>Children &amp; Young Adult</span>
+
+                    </div>
+
+
+                    <div class="category-legend-item">
+
+                        <span class="category-color
+                                     category-periodicals"></span>
+
+                        <span>Periodicals</span>
+
+                    </div>
+
+
+                    <div class="category-legend-item">
+
+                        <span class="category-color
+                                     category-special"></span>
+
+                        <span>Special Collections</span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            
+            <section class="form-card">
+
+                <div class="section-heading">
+
+                    <i data-lucide="graduation-cap"></i>
+                    <h2>Understanding the Stack</h2>
+
+                </div>
+
+
+                <div class="stack-concept">
+
+                    <h3>Last In, First Out (LIFO)</h3>
+
+                    <p>
+                        The last book added to the stack
+                        is the first book removed.
+                    </p>
+
+                </div>
+
+
+                <div class="stack-concept">
+
+                    <h3>Stack Overflow</h3>
+
+                    <p>
+                        Occurs when a PUSH operation
+                        is attempted while the stack
+                        is already full.
+                    </p>
+
+                </div>
+
+
+                <div class="stack-concept">
+
+                    <h3>Stack Underflow</h3>
+
+                    <p>
+                        Occurs when a POP or PEEK
+                        operation is attempted on
+                        an empty stack.
+                    </p>
+
+                </div>
+
+
+                <div class="stack-concept">
+
+                    <h3>Stack Search</h3>
+
+                    <p>
+                        Locates a book within the stack
+                        without removing it or changing
+                        the order of the books.
+                    </p>
+
+                </div>
+
+
+                
+                <div class="table-responsive">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Operation</th>
+                                <th>Time Complexity</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>PUSH</td>
+                                <td>O(1)*</td>
+                            </tr>
+
+                            <tr>
+                                <td>POP</td>
+                                <td>O(1)*</td>
+                            </tr>
+
+                            <tr>
+                                <td>PEEK</td>
+                                <td>O(1)</td>
+                            </tr>
+
+                            <tr>
+                                <td>SIZE</td>
+                                <td>O(1)</td>
+                            </tr>
+
+                            <tr>
+                                <td>SEARCH (Linear)</td>
+                                <td>O(n)</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <small class="form-hint">
+
+                    *Amortized complexity for a
+                    dynamic array-based stack.
+                    Fuzzy matching has additional
+                    string comparison costs.
+
+                </small>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+ 

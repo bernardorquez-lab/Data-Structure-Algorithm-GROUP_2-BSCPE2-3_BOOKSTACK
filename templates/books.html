@@ -1,0 +1,1453 @@
+
+{% extends "base.html" %}
+
+{% block title %}Book Catalog | BookStack{% endblock %}
+
+{% block content %}
+
+<div class="books-page">
+
+    
+    <section class="page-header">
+
+        <div class="page-heading">
+
+            <span class="page-eyebrow">
+                LIBRARY INVENTORY
+            </span>
+
+            <h1>Book Catalog</h1>
+
+            <p>
+                Browse, search, and locate books
+                within the public library collection.
+            </p>
+
+        </div>
+
+        <div class="page-header-actions">
+
+            <a href="{{ url_for('borrow_book') }}"
+               class="btn btn-primary">
+
+                <i data-lucide="book-open"></i>
+                Borrow Book
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    
+    
+    
+
+    <section class="stats-grid catalog-stats-grid">
+
+
+        
+        <article class="stat-card stat-highlight">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon">
+                    <i data-lucide="library"></i>
+                </div>
+
+            </div>
+
+            <h2 id="catalog-total-books">0</h2>
+
+            <h3>Total Books</h3>
+
+            <p>Entire library collection</p>
+
+        </article>
+
+
+        
+        <article class="stat-card">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon stat-success">
+                    <i data-lucide="book-check"></i>
+                </div>
+
+            </div>
+
+            <h2 id="catalog-available-books">0</h2>
+
+            <h3>Available Books</h3>
+
+            <p>Ready for borrowing</p>
+
+        </article>
+
+
+        
+        <article class="stat-card">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon stat-info">
+                    <i data-lucide="book-open"></i>
+                </div>
+
+            </div>
+
+            <h2 id="catalog-borrowed-books">0</h2>
+
+            <h3>Borrowed Books</h3>
+
+            <p>Currently with borrowers</p>
+
+        </article>
+
+
+        
+        <article class="stat-card">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon stat-warning">
+                    <i data-lucide="layers"></i>
+                </div>
+
+            </div>
+
+            <h2 id="catalog-returned-books">0</h2>
+
+            <h3>Returned Books</h3>
+
+            <p>Waiting to be reshelved</p>
+
+        </article>
+
+
+        
+        <article class="stat-card">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon stat-danger">
+                    <i data-lucide="alert-circle"></i>
+                </div>
+
+            </div>
+
+            <h2 id="catalog-overdue-books">0</h2>
+
+            <h3>Overdue Books</h3>
+
+            <p>Borrowed books past their due date</p>
+
+        </article>
+
+
+        
+        <article class="stat-card">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon">
+                    <i data-lucide="folders"></i>
+                </div>
+
+            </div>
+
+            <h2 id="catalog-category-count">0</h2>
+
+            <h3>Book Categories</h3>
+
+            <p>Organized library sections</p>
+
+        </article>
+
+    </section>
+
+
+    
+    
+    
+
+    <section class="form-card catalog-filter-card">
+
+        <div class="section-heading">
+
+            <i data-lucide="search"></i>
+            <h2>Find a Book</h2>
+
+        </div>
+
+        <p class="section-description">
+
+            Search by book title, book number,
+            call number, category, or shelf location.
+
+        </p>
+
+
+        
+        <div class="form-group">
+
+            <label for="catalog-search-input">
+
+                Search Library Collection
+
+            </label>
+
+            <div class="autocomplete-wrapper">
+
+                <div class="input-wrapper">
+
+                    <i data-lucide="search"></i>
+
+                    <input type="search"
+                           id="catalog-search-input"
+                           placeholder="Search book title, call number or shelf..."
+                           autocomplete="off"
+                           aria-controls="catalog-search-suggestions">
+
+                </div>
+
+
+                
+                <div class="autocomplete-list"
+                     id="catalog-search-suggestions"
+                     hidden>
+
+                    
+
+                </div>
+
+            </div>
+
+            <small class="form-hint">
+
+                <i data-lucide="info"></i>
+
+                Partial keywords and minor spelling
+                mistakes are supported.
+
+            </small>
+
+        </div>
+
+
+        
+        <div class="catalog-filter-grid">
+
+
+            
+            <div class="form-group">
+
+                <label for="catalog-category-filter">
+
+                    Book Category
+
+                </label>
+
+                <select id="catalog-category-filter">
+
+                    <option value="all">
+                        All Categories
+                    </option>
+
+                    <option value="Filipiniana">
+                        Filipiniana
+                    </option>
+
+                    <option value="General Reference">
+                        General Reference
+                    </option>
+
+                    <option value="General Circulation (Non-Fiction)">
+                        General Circulation (Non-Fiction)
+                    </option>
+
+                    <option value="Fiction &amp; Literature">
+                        Fiction &amp; Literature
+                    </option>
+
+                    <option value="Children &amp; Young Adult">
+                        Children &amp; Young Adult
+                    </option>
+
+                    <option value="Periodicals">
+                        Periodicals
+                    </option>
+
+                    <option value="Special Collections">
+                        Special Collections
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            
+            <div class="form-group">
+
+                <label for="catalog-status-filter">
+
+                    Book Availability
+
+                </label>
+
+                <select id="catalog-status-filter">
+
+                    <option value="all">
+                        All Statuses
+                    </option>
+
+                    <option value="available">
+                        Available
+                    </option>
+
+                    <option value="borrowed">
+                        Borrowed
+                    </option>
+
+                    <option value="overdue">
+                        Overdue
+                    </option>
+
+                    <option value="returned">
+                        Returned
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            
+            <div class="form-group">
+
+                <label for="catalog-shelf-filter">
+
+                    Shelf Location
+
+                </label>
+
+                <select id="catalog-shelf-filter">
+
+                    <option value="all">
+                        All Shelves
+                    </option>
+
+                    
+
+                </select>
+
+            </div>
+
+
+            
+            <div class="form-group">
+
+                <label for="catalog-sort-filter">
+
+                    Sort By
+
+                </label>
+
+                <select id="catalog-sort-filter">
+
+                    <option value="book-number">
+                        Book Number
+                    </option>
+
+                    <option value="title-asc">
+                        Title (A-Z)
+                    </option>
+
+                    <option value="title-desc">
+                        Title (Z-A)
+                    </option>
+
+                    <option value="category">
+                        Category
+                    </option>
+
+                    <option value="call-number">
+                        Call Number
+                    </option>
+
+                    <option value="shelf">
+                        Shelf Location
+                    </option>
+
+                    <option value="availability">
+                        Available First
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        
+        <div class="filter-actions">
+
+            <button type="button"
+                    class="btn btn-primary"
+                    id="apply-catalog-filters">
+
+                <i data-lucide="filter"></i>
+                Apply Filters
+
+            </button>
+
+            <button type="button"
+                    class="btn btn-outline"
+                    id="reset-catalog-filters">
+
+                <i data-lucide="rotate-ccw"></i>
+                Reset Filters
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    
+    
+    
+
+    <section class="form-card catalog-categories-card">
+
+        <div class="section-heading">
+
+            <i data-lucide="folders"></i>
+            <h2>Browse by Category</h2>
+
+        </div>
+
+        <p class="section-description">
+
+            Select a category to browse books
+            within a specific library section.
+
+        </p>
+
+
+        <div class="catalog-category-grid">
+
+
+            
+            <button type="button"
+                    class="catalog-category-button active"
+                    data-catalog-category="all">
+
+                <div class="catalog-category-icon">
+
+                    <i data-lucide="library"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>All Books</h3>
+
+                    <span id="category-count-all">
+                        0 Books
+                    </span>
+
+                </div>
+
+            </button>
+
+
+            
+            <button type="button"
+                    class="catalog-category-button"
+                    data-catalog-category="Filipiniana">
+
+                <div class="catalog-category-icon
+                            category-filipiniana">
+
+                    <i data-lucide="book-marked"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Filipiniana</h3>
+
+                    <span id="category-count-filipiniana">
+                        0 Books
+                    </span>
+
+                </div>
+
+            </button>
+
+
+            
+            <button type="button"
+                    class="catalog-category-button"
+                    data-catalog-category="General Reference">
+
+                <div class="catalog-category-icon
+                            category-reference">
+
+                    <i data-lucide="book-open"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>General Reference</h3>
+
+                    <span id="category-count-reference">
+                        0 Books
+                    </span>
+
+                </div>
+
+            </button>
+
+
+            
+            <button type="button"
+                    class="catalog-category-button"
+                    data-catalog-category="General Circulation (Non-Fiction)">
+
+                <div class="catalog-category-icon
+                            category-nonfiction">
+
+                    <i data-lucide="graduation-cap"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>General Circulation</h3>
+
+                    <span id="category-count-nonfiction">
+                        0 Books
+                    </span>
+
+                </div>
+
+            </button>
+
+
+            
+            <button type="button"
+                    class="catalog-category-button"
+                    data-catalog-category="Fiction &amp; Literature">
+
+                <div class="catalog-category-icon
+                            category-fiction">
+
+                    <i data-lucide="feather"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Fiction &amp; Literature</h3>
+
+                    <span id="category-count-fiction">
+                        0 Books
+                    </span>
+
+                </div>
+
+            </button>
+
+
+            
+            <button type="button"
+                    class="catalog-category-button"
+                    data-catalog-category="Children &amp; Young Adult">
+
+                <div class="catalog-category-icon
+                            category-children">
+
+                    <i data-lucide="smile"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Children &amp; Young Adult</h3>
+
+                    <span id="category-count-children">
+                        0 Books
+                    </span>
+
+                </div>
+
+            </button>
+
+
+            
+            <button type="button"
+                    class="catalog-category-button"
+                    data-catalog-category="Periodicals">
+
+                <div class="catalog-category-icon
+                            category-periodicals">
+
+                    <i data-lucide="newspaper"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Periodicals</h3>
+
+                    <span id="category-count-periodicals">
+                        0 Books
+                    </span>
+
+                </div>
+
+            </button>
+
+
+            
+            <button type="button"
+                    class="catalog-category-button"
+                    data-catalog-category="Special Collections">
+
+                <div class="catalog-category-icon
+                            category-special">
+
+                    <i data-lucide="archive"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Special Collections</h3>
+
+                    <span id="category-count-special">
+                        0 Books
+                    </span>
+
+                </div>
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    
+    
+    
+
+    <section class="form-card catalog-results-card">
+
+
+        
+        <div class="card-header catalog-results-header">
+
+            <div>
+
+                <div class="section-heading">
+
+                    <i data-lucide="library"></i>
+                    <h2>Library Collection</h2>
+
+                </div>
+
+                <p class="section-description"
+                   aria-live="polite">
+
+                    <strong id="catalog-result-count">
+                        0
+                    </strong>
+
+                    books found
+
+                </p>
+
+            </div>
+
+
+            
+            <div class="catalog-view-toggle">
+
+                <button type="button"
+                        class="view-toggle-button active"
+                        id="catalog-grid-view-button"
+                        aria-label="Grid view"
+                        aria-pressed="true"
+                        title="Grid View">
+
+                    <i data-lucide="layout-grid"></i>
+
+                </button>
+
+                <button type="button"
+                        class="view-toggle-button"
+                        id="catalog-list-view-button"
+                        aria-label="List view"
+                        aria-pressed="false"
+                        title="List View">
+
+                    <i data-lucide="list"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        
+        
+        
+
+        <div class="catalog-book-grid"
+             id="catalog-book-grid">
+
+            
+
+        </div>
+
+
+        
+        
+        
+
+        <div class="table-responsive"
+             id="catalog-list-view"
+             hidden>
+
+            <table class="data-table catalog-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Book Number</th>
+
+                        <th>Book Title</th>
+
+                        <th>Category</th>
+
+                        <th>Call Number</th>
+
+                        <th>Shelf Location</th>
+
+                        <th>Status</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="catalog-table-body">
+
+                    
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        
+        <div class="empty-state"
+             id="catalog-empty-state">
+
+            <i data-lucide="search-x"></i>
+
+            <h3>No Books Found</h3>
+
+            <p>
+                Try searching another keyword
+                or changing your selected filters.
+            </p>
+
+            <button type="button"
+                    class="btn btn-outline"
+                    id="catalog-clear-search">
+
+                <i data-lucide="rotate-ccw"></i>
+
+                Clear Search
+
+            </button>
+
+        </div>
+
+
+        
+        <div class="table-pagination"
+             id="catalog-pagination"
+             hidden>
+
+            <div class="pagination-info">
+
+                Showing
+
+                <strong id="catalog-page-start">
+                    0
+                </strong>
+
+                to
+
+                <strong id="catalog-page-end">
+                    0
+                </strong>
+
+                of
+
+                <strong id="catalog-page-total">
+                    0
+                </strong>
+
+                books
+
+            </div>
+
+
+            <div class="pagination-controls">
+
+                <label for="catalog-page-size">
+
+                    Books per page
+
+                </label>
+
+                <select id="catalog-page-size">
+
+                    <option value="12">12</option>
+
+                    <option value="24">24</option>
+
+                    <option value="48">48</option>
+
+                </select>
+
+
+                <button type="button"
+                        class="icon-button"
+                        id="catalog-prev-page"
+                        aria-label="Previous page"
+                        disabled>
+
+                    <i data-lucide="chevron-left"></i>
+
+                </button>
+
+
+                <span id="catalog-current-page">
+                    1
+                </span>
+
+
+                <button type="button"
+                        class="icon-button"
+                        id="catalog-next-page"
+                        aria-label="Next page"
+                        disabled>
+
+                    <i data-lucide="chevron-right"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    
+    
+    
+
+    <template id="catalog-book-card-template">
+
+        <article class="catalog-book-card">
+
+
+            
+            <div class="catalog-book-cover">
+
+                <i data-lucide="book"></i>
+
+                <span class="catalog-cover-category"
+                      data-field="category">
+
+                    Category
+
+                </span>
+
+            </div>
+
+
+            
+            <div class="catalog-book-content">
+
+                <div class="catalog-book-meta">
+
+                    <span class="small-label"
+                          data-field="book-number">
+
+                        --
+
+                    </span>
+
+                    <span class="status-badge"
+                          data-field="status">
+
+                        --
+
+                    </span>
+
+                </div>
+
+
+                <h3 class="catalog-book-title"
+                    data-field="title">
+
+                    Book Title
+
+                </h3>
+
+
+                <p class="catalog-book-category"
+                   data-field="category">
+
+                    Category
+
+                </p>
+
+
+                <div class="catalog-book-location">
+
+                    <div>
+
+                        <i data-lucide="hash"></i>
+
+                        <span data-field="call-number">
+                            --
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <i data-lucide="map-pin"></i>
+
+                        <span data-field="shelf">
+                            --
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <button type="button"
+                        class="btn btn-outline btn-block catalog-detail-button">
+
+                    <i data-lucide="eye"></i>
+                    View Details
+
+                </button>
+
+            </div>
+
+        </article>
+
+    </template>
+
+
+    
+    
+    
+
+    <section class="form-card">
+
+        <div class="section-heading">
+
+            <i data-lucide="info"></i>
+            <h2>Book Availability Guide</h2>
+
+        </div>
+
+
+        <div class="availability-guide-grid">
+
+
+            <div class="status-guide-item">
+
+                <span class="status-badge status-available">
+                    Available
+                </span>
+
+                <p>
+                    The book is on its assigned shelf
+                    and ready for borrowing.
+                </p>
+
+            </div>
+
+
+            <div class="status-guide-item">
+
+                <span class="status-badge status-borrowed">
+                    Borrowed
+                </span>
+
+                <p>
+                    The book is currently borrowed
+                    and is within its borrowing period.
+                </p>
+
+            </div>
+
+
+            <div class="status-guide-item">
+
+                <span class="status-badge status-overdue">
+                    Overdue
+                </span>
+
+                <p>
+                    The book has not been returned
+                    after its assigned due date.
+                </p>
+
+            </div>
+
+
+            <div class="status-guide-item">
+
+                <span class="status-badge status-returned">
+                    Returned
+                </span>
+
+                <p>
+                    The book is inside the returned
+                    stack and waiting to be reshelved.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="info-notice">
+
+            <i data-lucide="info"></i>
+
+            <p>
+                Returned books become available
+                only after the library staff
+                completes the POP operation
+                and confirms reshelving.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    
+    
+    
+
+    <dialog class="modal catalog-details-modal"
+            id="catalog-details-modal"
+            aria-labelledby="catalog-modal-title">
+
+        <div class="modal-content modal-large">
+
+
+            
+            <div class="modal-header">
+
+                <div>
+
+                    <span class="small-label">
+
+                        LIBRARY COLLECTION
+
+                    </span>
+
+                    <h2 id="catalog-modal-title">
+
+                        Book Details
+
+                    </h2>
+
+                </div>
+
+
+                <button type="button"
+                        class="icon-button"
+                        id="close-catalog-modal"
+                        aria-label="Close book details">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+
+            
+            <div class="modal-body">
+
+
+                
+                <div class="catalog-detail-header">
+
+                    <div class="catalog-detail-cover"
+                         id="catalog-detail-cover">
+
+                        <i data-lucide="book"></i>
+
+                    </div>
+
+                    <div class="catalog-detail-heading">
+
+                        <span class="small-label"
+                              id="catalog-detail-number">
+
+                            --
+
+                        </span>
+
+                        <h2 id="catalog-detail-title">
+
+                            Book Title
+
+                        </h2>
+
+                        <p id="catalog-detail-category">
+
+                            --
+
+                        </p>
+
+                        <span class="status-badge"
+                              id="catalog-detail-status">
+
+                            --
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                
+                <section class="transaction-detail-section">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="book-open"></i>
+                        <h3>Book Information</h3>
+
+                    </div>
+
+
+                    <div class="record-details-grid">
+
+                        <div class="record-detail">
+
+                            <span>Book Number</span>
+
+                            <strong id="catalog-detail-book-id">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="record-detail">
+
+                            <span>Book Title</span>
+
+                            <strong id="catalog-detail-full-title">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="record-detail">
+
+                            <span>Category</span>
+
+                            <strong id="catalog-detail-full-category">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="record-detail">
+
+                            <span>Call Number</span>
+
+                            <strong id="catalog-detail-call">
+                                --
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                
+                <section class="transaction-detail-section">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="map-pin"></i>
+                        <h3>Assigned Shelf Location</h3>
+
+                    </div>
+
+
+                    <div class="shelf-location-card">
+
+                        <div class="shelf-location-icon">
+
+                            <i data-lucide="library"></i>
+
+                        </div>
+
+                        <div class="shelf-location-details">
+
+                            <span class="small-label">
+
+                                ASSIGNED SHELF
+
+                            </span>
+
+                            <h2 id="catalog-detail-shelf">
+                                --
+                            </h2>
+
+                            <p id="catalog-detail-shelf-category">
+                                --
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                
+                <section class="transaction-detail-section">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="activity"></i>
+                        <h3>Current Availability</h3>
+
+                    </div>
+
+
+                    <div class="info-notice"
+                         id="catalog-availability-notice">
+
+                        <i data-lucide="info"></i>
+
+                        <p id="catalog-availability-message">
+
+                            Checking book availability...
+
+                        </p>
+
+                    </div>
+
+
+                    
+                    <div id="catalog-borrowing-details"
+                         hidden>
+
+                        <div class="summary-row">
+
+                            <span>Date Borrowed</span>
+
+                            <strong id="catalog-detail-borrow-date">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>Due Date</span>
+
+                            <strong id="catalog-detail-due-date">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>Days Overdue</span>
+
+                            <strong id="catalog-detail-overdue-days">
+                                0 Days
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    
+                    <div id="catalog-returned-details"
+                         hidden>
+
+                        <div class="summary-row">
+
+                            <span>Date Returned</span>
+
+                            <strong id="catalog-detail-return-date">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>Position from Top</span>
+
+                            <strong id="catalog-detail-stack-position">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>Processing Status</span>
+
+                            <strong>Awaiting Reshelving</strong>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                
+                <section class="transaction-detail-section">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="shield-check"></i>
+                        <h3>Borrowing Policy</h3>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Borrowing Period</span>
+
+                        <strong>7 Days</strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Daily Overdue Fine</span>
+
+                        <strong>₱5.00</strong>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-outline"
+                        id="close-catalog-details">
+
+                    Close Details
+
+                </button>
+
+
+                
+                <a href="{{ url_for('borrow_book') }}"
+                   class="btn btn-primary"
+                   id="catalog-borrow-action"
+                   hidden>
+
+                    <i data-lucide="book-open"></i>
+                    Borrow This Book
+
+                </a>
+
+
+                
+                <a href="{{ url_for('return_book') }}"
+                   class="btn btn-primary"
+                   id="catalog-return-action"
+                   hidden>
+
+                    <i data-lucide="book-plus"></i>
+                    Return This Book
+
+                </a>
+
+
+                
+                <a href="{{ url_for('book_stack') }}"
+                   class="btn btn-primary"
+                   id="catalog-stack-action"
+                   hidden>
+
+                    <i data-lucide="layers"></i>
+                    View in Stack
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+</div>
+
+{% endblock %}
+ 

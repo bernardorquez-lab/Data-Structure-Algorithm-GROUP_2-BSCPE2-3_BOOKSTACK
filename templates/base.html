@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="rose" data-mode="light">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="BookStack Public Library Returns Counter">
+
+    <title>
+        {% block title %}BookStack{% endblock %}
+    </title>
+
+
+    
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+
+    
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+
+    
+    <script>
+        document.documentElement.dataset.theme =
+            localStorage.getItem("theme") || "rose";
+
+        document.documentElement.dataset.mode =
+            localStorage.getItem("mode") || "light";
+    </script>
+
+
+    {% block extra_css %}{% endblock %}
+
+</head>
+
+
+<body>
+
+    {% block layout %}
+
+    <div class="app-container">
+
+
+        
+        <div class="sidebar-overlay"
+             id="sidebar-overlay">
+        </div>
+
+
+        
+        
+        
+
+        <aside class="sidebar" id="sidebar">
+
+
+            
+            <a href="{{ url_for('dashboard') }}"
+               class="sidebar-brand">
+
+                <div class="brand-icon">
+                    <i data-lucide="library-big"></i>
+                </div>
+
+                <div class="brand-text">
+                    <h1>BookStack.</h1>
+                    <p>Public Library</p>
+                </div>
+
+            </a>
+
+
+            
+            <nav class="sidebar-nav"
+                 aria-label="Main navigation">
+
+
+                
+                <span class="nav-label">
+                    OVERVIEW
+                </span>
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="nav-link {{ 'active' if request.endpoint == 'dashboard' else '' }}">
+
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+
+                </a>
+
+
+                
+                <span class="nav-label">
+                    LIBRARY TRANSACTIONS
+                </span>
+
+                <a href="{{ url_for('borrow_book') }}"
+                   class="nav-link {{ 'active' if request.endpoint == 'borrow_book' else '' }}">
+
+                    <i data-lucide="book-open"></i>
+                    <span>Borrow Book</span>
+
+                </a>
+
+
+                <a href="{{ url_for('return_book') }}"
+                   class="nav-link {{ 'active' if request.endpoint == 'return_book' else '' }}">
+
+                    <i data-lucide="book-plus"></i>
+                    <span>Return Book</span>
+
+                </a>
+
+
+                
+                <span class="nav-label">
+                    STACK MANAGEMENT
+                </span>
+
+                <a href="{{ url_for('book_stack') }}"
+                   class="nav-link {{ 'active' if request.endpoint == 'book_stack' else '' }}">
+
+                    <i data-lucide="layers"></i>
+                    <span>Book Stack</span>
+
+                </a>
+
+
+                <a href="{{ url_for('process_book') }}"
+                   class="nav-link {{ 'active' if request.endpoint == 'process_book' else '' }}">
+
+                    <i data-lucide="book-check"></i>
+                    <span>Process Book</span>
+
+                </a>
+
+
+                
+                <span class="nav-label">
+                    LIBRARY RECORDS
+                </span>
+
+                <a href="{{ url_for('history') }}"
+                   class="nav-link {{ 'active' if request.endpoint == 'history' else '' }}">
+
+                    <i data-lucide="history"></i>
+                    <span>Transaction History</span>
+
+                </a>
+
+
+                <a href="{{ url_for('books') }}"
+                   class="nav-link {{ 'active' if request.endpoint == 'books' else '' }}">
+
+                    <i data-lucide="library"></i>
+                    <span>Book Catalog</span>
+
+                </a>
+
+
+                
+                <span class="nav-label">
+                    SYSTEM
+                </span>
+
+                <a href="{{ url_for('about') }}"
+                   class="nav-link {{ 'active' if request.endpoint == 'about' else '' }}">
+
+                    <i data-lucide="info"></i>
+                    <span>About BookStack</span>
+
+                </a>
+
+            </nav>
+
+
+            
+            <div class="sidebar-footer">
+
+                <div class="sidebar-policy">
+
+                    <div class="policy-heading">
+
+                        <i data-lucide="calendar-clock"></i>
+                        <strong>Borrowing Policy</strong>
+
+                    </div>
+
+                    <div class="policy-row">
+                        <span>Borrowing Period</span>
+                        <strong>7 Days</strong>
+                    </div>
+
+                    <div class="policy-row">
+                        <span>Overdue Fine</span>
+                        <strong>₱5 / Day</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="version-info">
+
+                    <span>BookStack v1.0</span>
+                    <small>Borrow. Return. Organize.</small>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        
+        
+        
+
+        <div class="main-wrapper">
+
+
+            
+            <header class="top-navbar">
+
+
+                
+                <div class="navbar-left">
+
+                    <button type="button"
+                            class="icon-button"
+                            id="sidebar-toggle"
+                            aria-label="Toggle sidebar"
+                            aria-controls="sidebar"
+                            aria-expanded="true">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+
+                    <div class="navbar-title">
+
+                        <span>Public Library</span>
+
+                        <small>Returns Counter</small>
+
+                    </div>
+
+                </div>
+
+
+                
+                <div class="navbar-actions">
+
+
+                    
+                    <div class="navbar-datetime">
+
+                        <i data-lucide="calendar-days"></i>
+
+                        <div class="datetime-text">
+
+                            <span id="current-date">
+                                --
+                            </span>
+
+                            <small id="current-time">
+                                --
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="navbar-divider"></div>
+
+
+                    
+                    <div class="theme-dropdown">
+
+                        <button type="button"
+                                class="theme-button"
+                                id="theme-toggle"
+                                aria-label="Change color theme"
+                                aria-controls="theme-menu"
+                                aria-expanded="false">
+
+                            <i data-lucide="palette"></i>
+
+                            <span>Theme</span>
+
+                            <i data-lucide="chevron-down"
+                               class="dropdown-arrow"></i>
+
+                        </button>
+
+
+                        
+                        <div class="theme-menu"
+                             id="theme-menu"
+                             hidden>
+
+                            <div class="theme-menu-heading">
+
+                                <h4>Color Theme</h4>
+
+                                <p>
+                                    Customize your workspace
+                                </p>
+
+                            </div>
+
+
+                            
+                            <button type="button"
+                                    class="theme-option"
+                                    data-theme-value="rose">
+
+                                <span class="theme-swatches">
+
+                                    <span style="background:#703B4B"></span>
+                                    <span style="background:#A76071"></span>
+                                    <span style="background:#DEAEAF"></span>
+                                    <span style="background:#F8EEE6"></span>
+
+                                </span>
+
+                                <span>Vintage Rose</span>
+
+                                <i data-lucide="check"
+                                   class="theme-check"></i>
+
+                            </button>
+
+
+                            
+                            <button type="button"
+                                    class="theme-option"
+                                    data-theme-value="maroon">
+
+                                <span class="theme-swatches">
+
+                                    <span style="background:#790D16"></span>
+                                    <span style="background:#A14A50"></span>
+                                    <span style="background:#E5D3AF"></span>
+                                    <span style="background:#F5EFE1"></span>
+
+                                </span>
+
+                                <span>Classic Maroon</span>
+
+                                <i data-lucide="check"
+                                   class="theme-check"></i>
+
+                            </button>
+
+
+                            
+                            <button type="button"
+                                    class="theme-option"
+                                    data-theme-value="blue">
+
+                                <span class="theme-swatches">
+
+                                    <span style="background:#205493"></span>
+                                    <span style="background:#0D6B85"></span>
+                                    <span style="background:#B5D5E1"></span>
+                                    <span style="background:#DBEDF2"></span>
+
+                                </span>
+
+                                <span>Ocean Blue</span>
+
+                                <i data-lucide="check"
+                                   class="theme-check"></i>
+
+                            </button>
+
+
+                            
+                            <button type="button"
+                                    class="theme-option"
+                                    data-theme-value="green">
+
+                                <span class="theme-swatches">
+
+                                    <span style="background:#203B33"></span>
+                                    <span style="background:#416C56"></span>
+                                    <span style="background:#C5DCCB"></span>
+                                    <span style="background:#EDF0E8"></span>
+
+                                </span>
+
+                                <span>Forest Green</span>
+
+                                <i data-lucide="check"
+                                   class="theme-check"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    
+                    <button type="button"
+                            class="icon-button"
+                            id="dark-mode-toggle"
+                            aria-label="Toggle dark mode"
+                            aria-pressed="false"
+                            title="Switch light or dark mode">
+
+                        <i data-lucide="moon"
+                           id="mode-icon"></i>
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            
+            
+            
+
+            {% with messages = get_flashed_messages(
+                with_categories=true
+            ) %}
+
+                {% if messages %}
+
+                    <div class="flash-container"
+                         aria-live="polite">
+
+                        {% for category, message in messages %}
+
+                            <div class="flash-message flash-{{ category }}">
+
+                                <i data-lucide="info"></i>
+
+                                <span>{{ message }}</span>
+
+                                <button type="button"
+                                        class="flash-close"
+                                        aria-label="Dismiss notification">
+
+                                    <i data-lucide="x"></i>
+
+                                </button>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+
+            
+            
+            
+
+            <main class="main-content"
+                  id="main-content">
+
+                {% block content %}
+
+                {% endblock %}
+
+            </main>
+
+
+            
+            
+            
+
+            <footer class="main-footer">
+
+                <p>
+                    &copy; 2026 BookStack.
+                    All rights reserved.
+                </p>
+
+                <span>
+                    Public Library Returns Counter
+                </span>
+
+            </footer>
+
+        </div>
+
+    </div>
+
+    {% endblock %}
+
+
+    
+    <div class="toast-container"
+         id="toast-container"
+         aria-live="polite">
+    </div>
+
+
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+
+    
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>
+ 

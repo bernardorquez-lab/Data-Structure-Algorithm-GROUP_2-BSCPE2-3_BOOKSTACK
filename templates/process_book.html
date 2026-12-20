@@ -1,0 +1,1117 @@
+
+{% extends "base.html" %}
+
+{% block title %}Process Book | BookStack{% endblock %}
+
+{% block content %}
+
+<div class="process-page">
+
+
+    
+    <section class="page-header">
+
+        <div class="page-heading">
+
+            <span class="page-eyebrow">
+                STACK MANAGEMENT
+            </span>
+
+            <h1>Process Book</h1>
+
+            <p>
+                Process and reshelve returned books
+                using the POP operation.
+            </p>
+
+        </div>
+
+        <div class="page-header-actions">
+
+            <a href="{{ url_for('book_stack') }}"
+               class="btn btn-outline">
+
+                <i data-lucide="layers"></i>
+                View Stack
+
+            </a>
+
+            <a href="{{ url_for('history') }}"
+               class="btn btn-outline">
+
+                <i data-lucide="history"></i>
+                Transaction History
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    
+    
+    
+
+    <section class="stats-grid process-stats-grid">
+
+
+        
+        <article class="stat-card stat-highlight">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon">
+                    <i data-lucide="layers"></i>
+                </div>
+
+            </div>
+
+            <h2 id="process-stack-count">0</h2>
+
+            <h3>Stack Size</h3>
+
+            <p>Books waiting to be processed</p>
+
+        </article>
+
+
+        
+        <article class="stat-card">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon stat-success">
+                    <i data-lucide="book-check"></i>
+                </div>
+
+            </div>
+
+            <h2 id="process-shelved-today">0</h2>
+
+            <h3>Shelved Today</h3>
+
+            <p>Books successfully reshelved today</p>
+
+        </article>
+
+
+        
+        <article class="stat-card">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon">
+                    <i data-lucide="archive"></i>
+                </div>
+
+            </div>
+
+            <h2 id="process-remaining-slots">15</h2>
+
+            <h3>Remaining Slots</h3>
+
+            <p>Available returned stack space</p>
+
+        </article>
+
+    </section>
+
+
+    
+    
+    
+
+    <div class="process-layout">
+
+
+        
+        <div class="process-main">
+
+
+            
+            <section class="form-card"
+                     id="process-empty-state">
+
+                <div class="empty-state">
+
+                    <i data-lucide="package-check"></i>
+
+                    <h2>No Books to Process</h2>
+
+                    <p>
+                        The returned book stack is empty.
+                        There are no books waiting
+                        to be reshelved.
+                    </p>
+
+                    <a href="{{ url_for('return_book') }}"
+                       class="btn btn-primary">
+
+                        <i data-lucide="book-plus"></i>
+                        Return Book
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            
+            <div id="process-book-details" hidden>
+
+
+                
+                <section class="form-card">
+
+                    <div class="card-header">
+
+                        <div class="section-heading">
+
+                            <i data-lucide="book-open"></i>
+                            <h2>Next Book to Process</h2>
+
+                        </div>
+
+                        <span class="status-badge status-returned">
+
+                            TOP
+
+                        </span>
+
+                    </div>
+
+                    <p class="section-description">
+
+                        The most recently returned book
+                        must be processed first.
+
+                    </p>
+
+
+                    <div class="selected-book-card">
+
+                        <div class="selected-book-header">
+
+                            <div class="book-cover-icon">
+
+                                <i data-lucide="book"></i>
+
+                            </div>
+
+                            <div class="selected-book-title">
+
+                                <span class="small-label">
+
+                                    TOPMOST BOOK
+
+                                </span>
+
+                                <h3 id="process-book-title">
+                                    --
+                                </h3>
+
+                                <span class="status-badge status-returned">
+
+                                    Returned
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        
+                        <div class="book-details-grid">
+
+                            <div class="book-detail">
+
+                                <span>Book Number</span>
+
+                                <strong id="process-book-number">
+                                    --
+                                </strong>
+
+                            </div>
+
+
+                            <div class="book-detail">
+
+                                <span>Category</span>
+
+                                <strong id="process-book-category">
+                                    --
+                                </strong>
+
+                            </div>
+
+
+                            <div class="book-detail">
+
+                                <span>Call Number</span>
+
+                                <strong id="process-book-call">
+                                    --
+                                </strong>
+
+                            </div>
+
+
+                            <div class="book-detail">
+
+                                <span>Stack Position</span>
+
+                                <strong>1 — TOP</strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                
+                <section class="form-card">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="clipboard-list"></i>
+                        <h2>Return Information</h2>
+
+                    </div>
+
+
+                    <div class="record-details-grid">
+
+                        <div class="record-detail">
+
+                            <span>Transaction ID</span>
+
+                            <strong id="process-transaction-id">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="record-detail">
+
+                            <span>Returned By</span>
+
+                            <strong id="process-borrower-name">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="record-detail">
+
+                            <span>Date Returned</span>
+
+                            <strong id="process-return-date">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="record-detail">
+
+                            <span>Time Returned</span>
+
+                            <strong id="process-return-time">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="record-detail">
+
+                            <span>Overdue Fine</span>
+
+                            <strong id="process-book-fine">
+                                ₱0.00
+                            </strong>
+
+                        </div>
+
+
+                        <div class="record-detail">
+
+                            <span>Payment Status</span>
+
+                            <span class="status-badge"
+                                  id="process-payment-status">
+
+                                --
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                
+                <section class="form-card">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="map-pin"></i>
+                        <h2>Assigned Shelf Location</h2>
+
+                    </div>
+
+                    <p class="section-description">
+
+                        Return the book to its designated
+                        location in the library.
+
+                    </p>
+
+
+                    <div class="shelf-location-card">
+
+                        <div class="shelf-location-icon">
+
+                            <i data-lucide="library"></i>
+
+                        </div>
+
+                        <div class="shelf-location-details">
+
+                            <span class="small-label">
+
+                                ASSIGNED SHELF
+
+                            </span>
+
+                            <h2 id="process-shelf-location">
+                                --
+                            </h2>
+
+                            <p id="process-shelf-category">
+                                --
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Call Number</span>
+
+                        <strong id="process-shelf-call">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-notice">
+
+                        <i data-lucide="info"></i>
+
+                        <p>
+                            Verify the book's call number
+                            and shelf location before
+                            confirming the reshelving.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                
+                <section class="form-card">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="list-checks"></i>
+                        <h2>Reshelving Checklist</h2>
+
+                    </div>
+
+                    <p class="section-description">
+
+                        Complete the following steps
+                        before performing POP.
+
+                    </p>
+
+
+                    <div class="processing-checklist">
+
+                        <label class="checkbox-group">
+
+                            <input type="checkbox"
+                                   id="process-verify-book">
+
+                            <span>
+
+                                I have verified the book
+                                title and call number.
+
+                            </span>
+
+                        </label>
+
+
+                        <label class="checkbox-group">
+
+                            <input type="checkbox"
+                                   id="process-check-condition">
+
+                            <span>
+
+                                I have checked that the
+                                book is suitable for
+                                reshelving.
+
+                            </span>
+
+                        </label>
+
+
+                        <label class="checkbox-group">
+
+                            <input type="checkbox"
+                                   id="process-confirm-shelf">
+
+                            <span>
+
+                                I confirm that the book
+                                has been placed on its
+                                assigned shelf.
+
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </section>
+
+
+                
+                <section class="form-card">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="calendar-clock"></i>
+                        <h2>Processing Schedule</h2>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="process-date">
+
+                                Processing Date
+
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i data-lucide="calendar"></i>
+
+                                <input type="date"
+                                       id="process-date"
+                                       readonly>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="process-time">
+
+                                Processing Time
+
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i data-lucide="clock"></i>
+
+                                <input type="time"
+                                       id="process-time"
+                                       readonly>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <small class="form-hint">
+
+                        The actual processing date
+                        and time will be automatically
+                        recorded upon confirmation.
+
+                    </small>
+
+                </section>
+
+
+                
+                <section class="form-card">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="arrow-up-from-line"></i>
+                        <h2>Confirm Processing</h2>
+
+                    </div>
+
+
+                    <div class="status-transition">
+
+                        <span class="status-badge status-returned">
+
+                            Returned
+
+                        </span>
+
+                        <i data-lucide="arrow-right"></i>
+
+                        <span class="status-badge status-shelved">
+
+                            Shelved
+
+                        </span>
+
+                        <i data-lucide="arrow-right"></i>
+
+                        <span class="status-badge status-available">
+
+                            Available
+
+                        </span>
+
+                    </div>
+
+                    <p class="section-description">
+
+                        Confirming this operation removes
+                        the topmost book from the stack,
+                        records the transaction as shelved,
+                        and makes the book available
+                        for borrowing again.
+
+                    </p>
+
+
+                    <button type="button"
+                            class="btn btn-primary btn-block"
+                            id="confirm-process-button"
+                            disabled>
+
+                        <i data-lucide="arrow-up-from-line"></i>
+
+                        Confirm Reshelving &amp; POP
+
+                    </button>
+
+
+                    <button type="button"
+                            class="btn btn-outline btn-block"
+                            id="reset-process-checklist">
+
+                        <i data-lucide="rotate-ccw"></i>
+
+                        Reset Checklist
+
+                    </button>
+
+                </section>
+
+            </div>
+
+        </div>
+
+
+        
+        <aside class="process-summary">
+
+
+            
+            <section class="form-card">
+
+                <div class="card-header">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="layers"></i>
+                        <h2>Stack Capacity</h2>
+
+                    </div>
+
+                    <span class="status-badge status-empty"
+                          id="process-stack-status">
+
+                        Empty
+
+                    </span>
+
+                </div>
+
+
+                <div class="capacity-info">
+
+                    <div class="capacity-number">
+
+                        <strong id="process-capacity-size">
+                            0
+                        </strong>
+
+                        <span>/ 15 books</span>
+
+                    </div>
+
+                    <strong id="process-capacity-percentage">
+                        0%
+                    </strong>
+
+                </div>
+
+
+                <div class="progress-track"
+                     id="process-capacity-progress"
+                     role="progressbar"
+                     aria-label="Returned book stack capacity"
+                     aria-valuemin="0"
+                     aria-valuemax="15"
+                     aria-valuenow="0">
+
+                    <div class="progress-fill"
+                         id="process-capacity-fill"
+                         style="width: 0%;">
+
+                    </div>
+
+                </div>
+
+
+                <p class="capacity-description">
+
+                    <span id="process-capacity-remaining">
+                        15
+                    </span>
+
+                    remaining slots
+
+                </p>
+
+
+                
+                <div class="info-notice"
+                     id="process-underflow-warning" hidden>
+
+                    <i data-lucide="info"></i>
+
+                    <div>
+
+                        <strong>Stack Empty</strong>
+
+                        <p>
+                            POP is unavailable because
+                            the stack contains no books.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            
+            <section class="form-card">
+
+                <div class="section-heading">
+
+                    <i data-lucide="layers"></i>
+                    <h2>Current Stack</h2>
+
+                </div>
+
+                <p class="section-description">
+
+                    The topmost book is the next
+                    book to be processed.
+
+                </p>
+
+
+                <div class="stack-position-label">
+
+                    <i data-lucide="arrow-down"></i>
+
+                    TOP — Next book to process
+
+                </div>
+
+
+                <div class="dashboard-stack"
+                     id="process-stack-preview">
+
+                    
+
+                    <div class="empty-state">
+
+                        <i data-lucide="layers"></i>
+
+                        <p>The stack is currently empty.</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stack-position-label">
+
+                    BOTTOM — Oldest remaining book
+
+                </div>
+
+
+                <a href="{{ url_for('book_stack') }}"
+                   class="btn btn-outline btn-block">
+
+                    View Full Stack
+
+                    <i data-lucide="arrow-right"></i>
+
+                </a>
+
+            </section>
+
+
+            
+            <section class="form-card">
+
+                <div class="section-heading">
+
+                    <i data-lucide="arrow-up-from-line"></i>
+                    <h2>POP Operation</h2>
+
+                </div>
+
+                <p class="section-description">
+
+                    POP removes the topmost element
+                    from the stack following LIFO.
+
+                </p>
+
+
+                <div class="pop-demo">
+
+
+                    
+                    <div class="pop-demo-column">
+
+                        <span class="small-label">
+                            BEFORE POP
+                        </span>
+
+                        <div class="stack-book stack-book-top">
+
+                            Book C
+
+                        </div>
+
+                        <div class="stack-book">
+
+                            Book B
+
+                        </div>
+
+                        <div class="stack-book">
+
+                            Book A
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="pop-demo-arrow">
+
+                        <i data-lucide="arrow-right"></i>
+
+                        POP
+
+                    </div>
+
+
+                    
+                    <div class="pop-demo-column">
+
+                        <span class="small-label">
+                            AFTER POP
+                        </span>
+
+                        <div class="stack-book stack-book-top">
+
+                            Book B
+
+                        </div>
+
+                        <div class="stack-book">
+
+                            Book A
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="success-notice">
+
+                    <i data-lucide="check-circle"></i>
+
+                    <p>
+                        Book C is removed, and Book B
+                        becomes the new top element.
+                    </p>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>Operation</span>
+
+                    <strong>POP</strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>Principle</span>
+
+                    <strong>LIFO</strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>Time Complexity</span>
+
+                    <strong>O(1) Amortized</strong>
+
+                </div>
+
+            </section>
+
+
+            
+            <section class="form-card">
+
+                <div class="section-heading">
+
+                    <i data-lucide="history"></i>
+                    <h2>Recently Processed Books</h2>
+
+                </div>
+
+                <p class="section-description">
+
+                    Latest books successfully
+                    removed from the returned stack.
+
+                </p>
+
+
+                <div class="processed-books-list"
+                     id="recently-processed-books">
+
+                    
+
+                    <div class="empty-state">
+
+                        <i data-lucide="history"></i>
+
+                        <p>
+                            No processed books
+                            to display.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <a href="{{ url_for('history', status='shelved') }}"
+                   class="btn btn-outline btn-block">
+
+                    View Processing History
+
+                    <i data-lucide="arrow-right"></i>
+
+                </a>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+
+    
+    
+    
+
+    <dialog class="modal"
+            id="process-confirmation-modal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2>Confirm POP Operation</h2>
+
+                <button type="button"
+                        class="icon-button"
+                        id="close-process-modal"
+                        aria-label="Close confirmation">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <div class="modal-icon">
+
+                    <i data-lucide="book-check"></i>
+
+                </div>
+
+                <h3>Confirm book reshelving?</h3>
+
+                <p>
+                    The topmost book will be removed
+                    from the returned stack and marked
+                    as available for borrowing.
+                </p>
+
+
+                <div class="modal-summary">
+
+                    <div class="summary-row">
+
+                        <span>Book Title</span>
+
+                        <strong id="modal-process-title">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Call Number</span>
+
+                        <strong id="modal-process-call">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Shelf Location</span>
+
+                        <strong id="modal-process-shelf">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Stack Operation</span>
+
+                        <strong>POP</strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>New Book Status</span>
+
+                        <span class="status-badge status-available">
+
+                            Available
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-outline"
+                        id="cancel-process-modal">
+
+                    Cancel
+
+                </button>
+
+
+                <button type="button"
+                        class="btn btn-primary"
+                        id="final-confirm-process">
+
+                    <i data-lucide="check"></i>
+
+                    Confirm POP
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+</div>
+
+{% endblock %}
+ 

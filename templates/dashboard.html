@@ -1,0 +1,860 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | BookStack{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-page">
+
+
+    
+    <section class="page-header">
+
+        <div class="page-heading">
+
+            <span class="page-eyebrow">
+                LIBRARY OVERVIEW
+            </span>
+
+            <h1>Library Dashboard</h1>
+
+            <p>
+                Monitor and manage your library
+                borrowing and returning transactions.
+            </p>
+
+        </div>
+
+        <div class="page-header-actions">
+
+            <a href="{{ url_for('borrow_book') }}"
+               class="btn btn-primary">
+
+                <i data-lucide="book-open"></i>
+                Borrow Book
+
+            </a>
+
+            <a href="{{ url_for('return_book') }}"
+               class="btn btn-outline">
+
+                <i data-lucide="book-plus"></i>
+                Return Book
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    
+    
+    
+
+    <section class="stats-grid">
+
+
+        
+        <article class="stat-card">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon">
+                    <i data-lucide="library"></i>
+                </div>
+
+            </div>
+
+            <h2 id="total-books-count">63</h2>
+
+            <h3>Total Books</h3>
+
+            <p>Books registered in the catalog</p>
+
+        </article>
+
+
+        
+        <article class="stat-card">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon stat-success">
+                    <i data-lucide="book-open"></i>
+                </div>
+
+            </div>
+
+            <h2 id="available-books-count">50</h2>
+
+            <h3>Available Books</h3>
+
+            <p>Ready for borrowing</p>
+
+        </article>
+
+
+        
+        <article class="stat-card">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon stat-info">
+                    <i data-lucide="book-marked"></i>
+                </div>
+
+            </div>
+
+            <h2 id="borrowed-books-count">8</h2>
+
+            <h3>Borrowed Books</h3>
+
+            <p>Currently with borrowers</p>
+
+        </article>
+
+
+        
+        <article class="stat-card stat-highlight">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon">
+                    <i data-lucide="layers"></i>
+                </div>
+
+            </div>
+
+            <h2 id="returned-stack-count">5</h2>
+
+            <h3>Returned Stack</h3>
+
+            <p>Waiting to be reshelved</p>
+
+        </article>
+
+
+        
+        <article class="stat-card">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon stat-danger">
+                    <i data-lucide="calendar-x"></i>
+                </div>
+
+            </div>
+
+            <h2 id="overdue-books-count">3</h2>
+
+            <h3>Overdue Books</h3>
+
+            <p>Past their assigned due dates</p>
+
+        </article>
+
+
+        
+        <article class="stat-card">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon stat-success">
+                    <i data-lucide="book-check"></i>
+                </div>
+
+            </div>
+
+            <h2 id="shelved-today-count">12</h2>
+
+            <h3>Shelved Today</h3>
+
+            <p>Successfully processed books</p>
+
+        </article>
+
+
+        
+        <article class="stat-card">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon stat-warning">
+                    <i data-lucide="wallet"></i>
+                </div>
+
+            </div>
+
+            <h2 id="outstanding-fines">₱45.00</h2>
+
+            <h3>Outstanding Fines</h3>
+
+            <p>Uncollected overdue payments</p>
+
+        </article>
+
+
+        
+        <article class="stat-card">
+
+            <div class="stat-card-header">
+
+                <div class="stat-icon stat-success">
+                    <i data-lucide="banknote"></i>
+                </div>
+
+            </div>
+
+            <h2 id="collected-fines">₱120.00</h2>
+
+            <h3>Collected Fines</h3>
+
+            <p>Total recorded fine payments</p>
+
+        </article>
+
+    </section>
+
+
+    
+    
+    
+
+    <section class="dashboard-card quick-actions-card">
+
+        <div class="section-heading">
+
+            <i data-lucide="zap"></i>
+            <h2>Quick Actions</h2>
+
+        </div>
+
+        <p class="section-description">
+            Access frequently used library operations.
+        </p>
+
+        <div class="quick-actions-grid">
+
+
+            <a href="{{ url_for('borrow_book') }}"
+               class="quick-action quick-action-primary">
+
+                <i data-lucide="book-open"></i>
+
+                <h3>Borrow Book</h3>
+
+                <p>Record a new borrowing transaction</p>
+
+            </a>
+
+
+            <a href="{{ url_for('return_book') }}"
+               class="quick-action">
+
+                <i data-lucide="book-plus"></i>
+
+                <h3>Return Book</h3>
+
+                <p>Record a return and push to stack</p>
+
+            </a>
+
+
+            <a href="{{ url_for('book_stack') }}"
+               class="quick-action">
+
+                <i data-lucide="layers"></i>
+
+                <h3>View Stack</h3>
+
+                <p>Monitor the returned book stack</p>
+
+            </a>
+
+
+            <a href="{{ url_for('process_book') }}"
+               class="quick-action">
+
+                <i data-lucide="book-check"></i>
+
+                <h3>Process Book</h3>
+
+                <p>Pop and reshelve the top book</p>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    
+    
+    
+
+    <div class="dashboard-grid">
+
+
+        
+        <section class="dashboard-card stack-overview-card">
+
+            <div class="card-header">
+
+                <div class="section-heading">
+
+                    <i data-lucide="layers"></i>
+                    <h2>Stack Capacity</h2>
+
+                </div>
+
+                <span class="status-badge status-available"
+                      id="stack-status">
+
+                    Available
+
+                </span>
+
+            </div>
+
+
+            
+            <div class="capacity-info">
+
+                <div class="capacity-number">
+
+                    <strong id="stack-current-size">5</strong>
+
+                    <span>/ 15 books</span>
+
+                </div>
+
+                <strong id="stack-percentage">33%</strong>
+
+            </div>
+
+
+            
+            <div class="progress-track"
+                 id="stack-progress"
+                 role="progressbar"
+                 aria-label="Stack capacity"
+                 aria-valuemin="0"
+                 aria-valuemax="15"
+                 aria-valuenow="5">
+
+                <div class="progress-fill"
+                     id="stack-progress-fill"
+                     style="width: 33.33%;">
+
+                </div>
+
+            </div>
+
+            <p class="capacity-description">
+
+                <span id="remaining-stack-slots">10</span>
+                remaining slots
+
+            </p>
+
+
+            
+            <div class="dashboard-stack"
+                 id="dashboard-stack">
+
+                <div class="stack-position-label">
+
+                    <i data-lucide="arrow-down"></i>
+
+                    TOP — Next book to shelve
+
+                </div>
+
+
+                <div class="stack-book stack-book-top">
+
+                    <i data-lucide="book"></i>
+
+                    <span>Noli Me Tangere</span>
+
+                    <small>TOP</small>
+
+                </div>
+
+
+                <div class="stack-book">
+
+                    <i data-lucide="book"></i>
+
+                    <span>Computer Networks</span>
+
+                </div>
+
+
+                <div class="stack-book">
+
+                    <i data-lucide="book"></i>
+
+                    <span>Fundamentals of Physics</span>
+
+                </div>
+
+
+                <div class="stack-book">
+
+                    <i data-lucide="book"></i>
+
+                    <span>Introduction to Psychology</span>
+
+                </div>
+
+
+                <div class="stack-book">
+
+                    <i data-lucide="book"></i>
+
+                    <span>Data Analysis for Beginners</span>
+
+                </div>
+
+
+                <div class="stack-position-label">
+
+                    BOTTOM — First book returned
+
+                </div>
+
+            </div>
+
+
+            
+            <a href="{{ url_for('book_stack') }}"
+               class="btn btn-outline btn-block">
+
+                View Full Stack
+
+                <i data-lucide="arrow-right"></i>
+
+            </a>
+
+        </section>
+
+
+        
+        <section class="dashboard-card overdue-overview-card">
+
+            <div class="card-header">
+
+                <div class="section-heading">
+
+                    <i data-lucide="calendar-clock"></i>
+
+                    <h2>Overdue Books</h2>
+
+                </div>
+
+                <span class="status-badge status-overdue"
+                      id="overdue-badge">
+
+                    3 Overdue
+
+                </span>
+
+            </div>
+
+            <p class="section-description">
+
+                Books that have exceeded the
+                7-day borrowing period.
+
+            </p>
+
+
+            
+            <div class="overdue-list"
+                 id="dashboard-overdue-list">
+
+
+                <article class="overdue-item">
+
+                    <div class="overdue-icon">
+                        <i data-lucide="book-open"></i>
+                    </div>
+
+                    <div class="overdue-details">
+
+                        <h3>El Filibusterismo</h3>
+
+                        <p>Sample Borrower A</p>
+
+                        <span class="overdue-days">
+                            2 days overdue
+                        </span>
+
+                    </div>
+
+                    <div class="overdue-amount">
+
+                        <strong>₱10.00</strong>
+
+                        <small>Unpaid</small>
+
+                    </div>
+
+                </article>
+
+
+                <article class="overdue-item">
+
+                    <div class="overdue-icon">
+                        <i data-lucide="book-open"></i>
+                    </div>
+
+                    <div class="overdue-details">
+
+                        <h3>Biology</h3>
+
+                        <p>Sample Borrower B</p>
+
+                        <span class="overdue-days">
+                            3 days overdue
+                        </span>
+
+                    </div>
+
+                    <div class="overdue-amount">
+
+                        <strong>₱15.00</strong>
+
+                        <small>Unpaid</small>
+
+                    </div>
+
+                </article>
+
+
+                <article class="overdue-item">
+
+                    <div class="overdue-icon">
+                        <i data-lucide="book-open"></i>
+                    </div>
+
+                    <div class="overdue-details">
+
+                        <h3>Artificial Intelligence</h3>
+
+                        <p>Sample Borrower C</p>
+
+                        <span class="overdue-days">
+                            4 days overdue
+                        </span>
+
+                    </div>
+
+                    <div class="overdue-amount">
+
+                        <strong>₱20.00</strong>
+
+                        <small>Unpaid</small>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            
+            <div class="fine-summary">
+
+                <div>
+
+                    <p>Total Outstanding Fines</p>
+
+                    <small>₱5 per overdue day</small>
+
+                </div>
+
+                <strong id="overdue-total-fine">
+                    ₱45.00
+                </strong>
+
+            </div>
+
+
+            <a href="{{ url_for('history', status='overdue') }}"
+               class="btn btn-outline btn-block">
+
+                View Overdue Records
+
+                <i data-lucide="arrow-right"></i>
+
+            </a>
+
+        </section>
+
+    </div>
+
+
+    
+    
+    
+
+    <section class="dashboard-card recent-transactions-card">
+
+        <div class="card-header">
+
+            <div class="section-heading">
+
+                <i data-lucide="history"></i>
+
+                <h2>Recent Transactions</h2>
+
+            </div>
+
+            <a href="{{ url_for('history') }}"
+               class="text-link">
+
+                View All
+
+                <i data-lucide="arrow-right"></i>
+
+            </a>
+
+        </div>
+
+        <p class="section-description">
+
+            Latest borrowing, returning, and
+            reshelving activities.
+
+        </p>
+
+
+        <div class="table-responsive">
+
+            <table class="data-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Transaction ID</th>
+                        <th>Book Title</th>
+                        <th>Borrower</th>
+                        <th>Date & Time</th>
+                        <th>Status</th>
+                        <th>Fine</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="recent-transactions-body">
+
+
+                    <tr>
+
+                        <td>TXN-001</td>
+
+                        <td>
+
+                            <div class="table-book">
+
+                                <i data-lucide="book"></i>
+
+                                <span>Noli Me Tangere</span>
+
+                            </div>
+
+                        </td>
+
+                        <td>Sample Borrower D</td>
+
+                        <td>Dec 15, 2026 · 10:45 AM</td>
+
+                        <td>
+
+                            <span class="status-badge
+                                         status-returned">
+
+                                Returned
+
+                            </span>
+
+                        </td>
+
+                        <td>₱0.00</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>TXN-002</td>
+
+                        <td>
+
+                            <div class="table-book">
+
+                                <i data-lucide="book"></i>
+
+                                <span>Calculus</span>
+
+                            </div>
+
+                        </td>
+
+                        <td>Sample Borrower E</td>
+
+                        <td>Dec 15, 2026 · 10:30 AM</td>
+
+                        <td>
+
+                            <span class="status-badge
+                                         status-borrowed">
+
+                                Borrowed
+
+                            </span>
+
+                        </td>
+
+                        <td>₱0.00</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>TXN-003</td>
+
+                        <td>
+
+                            <div class="table-book">
+
+                                <i data-lucide="book"></i>
+
+                                <span>Data Structures</span>
+
+                            </div>
+
+                        </td>
+
+                        <td>Sample Borrower F</td>
+
+                        <td>Dec 15, 2026 · 10:15 AM</td>
+
+                        <td>
+
+                            <span class="status-badge
+                                         status-shelved">
+
+                                Shelved
+
+                            </span>
+
+                        </td>
+
+                        <td>₱0.00</td>
+
+                    </tr>
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    
+    
+    
+
+    <section class="dashboard-card borrowing-policy-card">
+
+        <div class="section-heading">
+
+            <i data-lucide="shield-check"></i>
+
+            <h2>Library Borrowing Policy</h2>
+
+        </div>
+
+        <div class="policy-grid">
+
+
+            <article class="policy-item">
+
+                <div class="policy-icon">
+                    <i data-lucide="calendar-days"></i>
+                </div>
+
+                <div>
+
+                    <h3>7-Day Borrowing Period</h3>
+
+                    <p>
+                        Books must be returned within
+                        seven calendar days.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="policy-item">
+
+                <div class="policy-icon">
+                    <i data-lucide="coins"></i>
+                </div>
+
+                <div>
+
+                    <h3>₱5 Daily Overdue Fine</h3>
+
+                    <p>
+                        A fine of five pesos is charged
+                        per overdue day, per book.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="policy-item">
+
+                <div class="policy-icon">
+                    <i data-lucide="layers"></i>
+                </div>
+
+                <div>
+
+                    <h3>15-Book Stack Capacity</h3>
+
+                    <p>
+                        Returned books are organized
+                        using the LIFO principle.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+ 

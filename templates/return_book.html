@@ -1,0 +1,1005 @@
+
+{% extends "base.html" %}
+
+{% block title %}Return Book | BookStack{% endblock %}
+
+{% block content %}
+
+<div class="return-page">
+
+    
+    <section class="page-header">
+
+        <div class="page-heading">
+
+            <span class="page-eyebrow">
+                LIBRARY TRANSACTIONS
+            </span>
+
+            <h1>Return Book</h1>
+
+            <p>
+                Record returned books, calculate overdue
+                fines, and add books to the returned stack.
+            </p>
+
+        </div>
+
+        <div class="page-header-actions">
+
+            <a href="{{ url_for('history') }}"
+               class="btn btn-outline">
+
+                <i data-lucide="history"></i>
+                Transaction History
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    
+    <div class="return-layout">
+
+
+        
+        <div class="return-main">
+
+
+            
+            <section class="form-card">
+
+                <div class="section-heading">
+
+                    <i data-lucide="search"></i>
+                    <h2>Find Borrowing Record</h2>
+
+                </div>
+
+                <p class="section-description">
+
+                    Search for an active borrowing
+                    transaction using the borrower's name,
+                    book title, call number, or transaction ID.
+
+                </p>
+
+
+                
+                <div class="form-group">
+
+                    <label for="return-book-search">
+                        Search Borrowing Record
+                    </label>
+
+                    <div class="autocomplete-wrapper">
+
+                        <div class="input-wrapper">
+
+                            <i data-lucide="search"></i>
+
+                            <input type="search"
+                                   id="return-book-search"
+                                   placeholder="Search borrower, book or transaction ID..."
+                                   autocomplete="off"
+                                   aria-controls="return-book-suggestions">
+
+                        </div>
+
+
+                        
+                        <div class="autocomplete-list"
+                             id="return-book-suggestions"
+                             hidden>
+
+                            
+
+                        </div>
+
+                    </div>
+
+                    <small class="form-hint">
+
+                        <i data-lucide="info"></i>
+
+                        Partial keywords and minor
+                        spelling mistakes are supported.
+
+                    </small>
+
+                </div>
+
+                <input type="hidden"
+                       id="selected-return-id">
+
+            </section>
+
+
+            
+            <section class="form-card"
+                     id="return-record-empty">
+
+                <div class="empty-state">
+
+                    <i data-lucide="clipboard-list"></i>
+
+                    <h3>No Borrowing Record Selected</h3>
+
+                    <p>
+                        Search and select an active
+                        borrowing record to continue.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            
+            <div id="return-record-details" hidden>
+
+
+                
+                <section class="form-card">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="book-open"></i>
+                        <h2>Book Information</h2>
+
+                    </div>
+
+
+                    <div class="selected-book-card">
+
+                        <div class="selected-book-header">
+
+                            <div class="book-cover-icon">
+
+                                <i data-lucide="book"></i>
+
+                            </div>
+
+                            <div class="selected-book-title">
+
+                                <span class="small-label">
+                                    SELECTED BOOK
+                                </span>
+
+                                <h3 id="return-selected-title">
+                                    --
+                                </h3>
+
+                                <span class="status-badge status-borrowed"
+                                      id="return-book-status">
+
+                                    Borrowed
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="book-details-grid">
+
+                            <div class="book-detail">
+
+                                <span>Book Number</span>
+
+                                <strong id="return-book-number">
+                                    --
+                                </strong>
+
+                            </div>
+
+
+                            <div class="book-detail">
+
+                                <span>Category</span>
+
+                                <strong id="return-book-category">
+                                    --
+                                </strong>
+
+                            </div>
+
+
+                            <div class="book-detail">
+
+                                <span>Call Number</span>
+
+                                <strong id="return-book-call">
+                                    --
+                                </strong>
+
+                            </div>
+
+
+                            <div class="book-detail">
+
+                                <span>Shelf Location</span>
+
+                                <strong id="return-book-shelf">
+                                    --
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                
+                <section class="form-card">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="user-round"></i>
+                        <h2>Borrower Information</h2>
+
+                    </div>
+
+
+                    <div class="record-details-grid">
+
+                        <div class="record-detail">
+
+                            <span>Transaction ID</span>
+
+                            <strong id="return-transaction-id">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="record-detail">
+
+                            <span>Full Name</span>
+
+                            <strong id="return-borrower-name">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="record-detail">
+
+                            <span>Email Address</span>
+
+                            <strong id="return-borrower-email">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="record-detail">
+
+                            <span>Contact Number</span>
+
+                            <strong id="return-borrower-contact">
+                                --
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                
+                <section class="form-card">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="calendar-days"></i>
+                        <h2>Borrowing Schedule</h2>
+
+                    </div>
+
+
+                    <div class="record-details-grid">
+
+                        <div class="record-detail">
+
+                            <span>Date Borrowed</span>
+
+                            <strong id="return-borrow-date">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="record-detail">
+
+                            <span>Time Borrowed</span>
+
+                            <strong id="return-borrow-time">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="record-detail">
+
+                            <span>Due Date</span>
+
+                            <strong id="return-due-date">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="record-detail">
+
+                            <span>Borrowing Period</span>
+
+                            <strong>7 Days</strong>
+
+                        </div>
+
+
+                        <div class="record-detail">
+
+                            <span>Actual Return Date</span>
+
+                            <strong id="actual-return-date">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="record-detail">
+
+                            <span>Actual Return Time</span>
+
+                            <strong id="actual-return-time">
+                                --
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    
+                    <div class="return-status-notice"
+                         id="return-status-notice">
+
+                        <i data-lucide="info"></i>
+
+                        <span id="return-status-message">
+                            Calculating return status...
+                        </span>
+
+                    </div>
+
+                </section>
+
+
+                
+                <section class="form-card">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="wallet"></i>
+                        <h2>Overdue Fine</h2>
+
+                    </div>
+
+                    <p class="section-description">
+
+                        Fines are automatically calculated
+                        based on the number of overdue days.
+
+                    </p>
+
+
+                    <div class="summary-row">
+
+                        <span>Days Overdue</span>
+
+                        <strong id="return-overdue-days">
+                            0 Days
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Daily Fine Rate</span>
+
+                        <strong>₱5.00</strong>
+
+                    </div>
+
+
+                    <div class="fine-total-card">
+
+                        <div>
+
+                            <span>TOTAL AMOUNT TO PAY</span>
+
+                            <h2 id="return-total-fine">
+                                ₱0.00
+                            </h2>
+
+                            <p id="return-fine-formula">
+                                0 days × ₱5.00
+                            </p>
+
+                        </div>
+
+                        <i data-lucide="coins"></i>
+
+                    </div>
+
+
+                    
+                    <div class="success-notice"
+                         id="return-no-fine"
+                         hidden>
+
+                        <i data-lucide="check-circle"></i>
+
+                        <p>
+                            This book was returned on time.
+                            No payment is required.
+                        </p>
+
+                    </div>
+
+
+                    
+                    <div class="payment-section"
+                         id="return-payment-section"
+                         hidden>
+
+                        <div class="section-heading">
+
+                            <i data-lucide="banknote"></i>
+                            <h3>Payment Confirmation</h3>
+
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>Payment Method</span>
+
+                            <strong>Cash</strong>
+
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>Payment Status</span>
+
+                            <span class="status-badge status-unpaid"
+                                  id="return-payment-status">
+
+                                Unpaid
+
+                            </span>
+
+                        </div>
+
+
+                        <label class="checkbox-group">
+
+                            <input type="checkbox"
+                                   id="return-payment-confirmed">
+
+                            <span>
+
+                                I confirm that the overdue
+                                fine has been received.
+
+                            </span>
+
+                        </label>
+
+                        <small class="form-hint">
+
+                            Payment must be confirmed
+                            before completing an overdue
+                            return in this prototype.
+
+                        </small>
+
+                    </div>
+
+                </section>
+
+
+                
+                <section class="form-card">
+
+                    <div class="return-actions">
+
+                        <button type="button"
+                                class="btn btn-primary btn-block"
+                                id="confirm-return-button"
+                                disabled>
+
+                            <i data-lucide="layers"></i>
+
+                            Confirm Return &amp; PUSH to Stack
+
+                        </button>
+
+
+                        <button type="button"
+                                class="btn btn-outline btn-block"
+                                id="cancel-return-button">
+
+                            <i data-lucide="x"></i>
+
+                            Cancel Return
+
+                        </button>
+
+                    </div>
+
+                    <p class="form-hint">
+
+                        <i data-lucide="info"></i>
+
+                        Confirming the return adds the
+                        book to the top of the stack.
+
+                    </p>
+
+                </section>
+
+            </div>
+
+        </div>
+
+
+        
+        <aside class="return-summary">
+
+
+            
+            <section class="form-card">
+
+                <div class="card-header">
+
+                    <div class="section-heading">
+
+                        <i data-lucide="layers"></i>
+                        <h2>Stack Capacity</h2>
+
+                    </div>
+
+                    <span class="status-badge status-available"
+                          id="return-stack-status">
+
+                        Available
+
+                    </span>
+
+                </div>
+
+
+                <div class="capacity-info">
+
+                    <div class="capacity-number">
+
+                        <strong id="return-stack-size">
+                            0
+                        </strong>
+
+                        <span>/ 15 books</span>
+
+                    </div>
+
+                    <strong id="return-stack-percentage">
+                        0%
+                    </strong>
+
+                </div>
+
+
+                
+                <div class="progress-track"
+                     id="return-stack-progress"
+                     role="progressbar"
+                     aria-label="Returned book stack capacity"
+                     aria-valuemin="0"
+                     aria-valuemax="15"
+                     aria-valuenow="0">
+
+                    <div class="progress-fill"
+                         id="return-stack-progress-fill"
+                         style="width: 0%;">
+
+                    </div>
+
+                </div>
+
+
+                <p class="capacity-description">
+
+                    <span id="return-stack-remaining">
+                        15
+                    </span>
+
+                    remaining slots
+
+                </p>
+
+
+                
+                <div class="warning-notice"
+                     id="return-stack-full"
+                     hidden>
+
+                    <i data-lucide="alert-triangle"></i>
+
+                    <div>
+
+                        <strong>Stack Overflow</strong>
+
+                        <p>
+                            The returned book stack is full.
+                            Process a book before accepting
+                            another return into the stack.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <a href="{{ url_for('process_book') }}"
+                   class="btn btn-outline btn-block">
+
+                    <i data-lucide="book-check"></i>
+
+                    Process Book
+
+                </a>
+
+            </section>
+
+
+            
+            <section class="form-card">
+
+                <div class="section-heading">
+
+                    <i data-lucide="layers"></i>
+                    <h2>Returned Book Stack</h2>
+
+                </div>
+
+                <p class="section-description">
+
+                    Books are arranged using the
+                    Last In, First Out principle.
+
+                </p>
+
+
+                <div class="stack-position-label">
+
+                    <i data-lucide="arrow-down"></i>
+
+                    TOP — Next book to process
+
+                </div>
+
+
+                <div class="dashboard-stack"
+                     id="return-stack-preview">
+
+                    
+
+                    <div class="empty-state">
+
+                        <i data-lucide="layers"></i>
+
+                        <p>No returned books to display.</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stack-position-label">
+
+                    BOTTOM — First book returned
+
+                </div>
+
+
+                <a href="{{ url_for('book_stack') }}"
+                   class="btn btn-outline btn-block">
+
+                    View Full Stack
+
+                    <i data-lucide="arrow-right"></i>
+
+                </a>
+
+            </section>
+
+
+            
+            <section class="form-card">
+
+                <div class="section-heading">
+
+                    <i data-lucide="arrow-down-to-line"></i>
+                    <h2>PUSH Operation</h2>
+
+                </div>
+
+                <p class="section-description">
+
+                    Returning a book performs a PUSH
+                    operation, adding the book to the
+                    top of the stack.
+
+                </p>
+
+
+                <div class="push-demo">
+
+                    <div class="push-new-book">
+
+                        <i data-lucide="book-plus"></i>
+
+                        Newly Returned Book
+
+                    </div>
+
+                    <div class="push-arrow">
+
+                        <i data-lucide="arrow-down"></i>
+
+                        PUSH
+
+                    </div>
+
+                    <div class="stack-book stack-book-top">
+                        Book C
+                    </div>
+
+                    <div class="stack-book">
+                        Book B
+                    </div>
+
+                    <div class="stack-book">
+                        Book A
+                    </div>
+
+                </div>
+
+
+                <div class="info-notice">
+
+                    <i data-lucide="info"></i>
+
+                    <p>
+                        Maximum stack capacity: 15 books.
+                        The latest returned book becomes
+                        the new top element.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            
+            <section class="form-card policy-card">
+
+                <div class="section-heading">
+
+                    <i data-lucide="shield-check"></i>
+                    <h2>Return Policy</h2>
+
+                </div>
+
+
+                <div class="borrow-policy-item">
+
+                    <div class="policy-icon">
+
+                        <i data-lucide="calendar-days"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>7-Day Borrowing Period</h3>
+
+                        <p>
+                            Books must be returned within
+                            seven calendar days.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="borrow-policy-item">
+
+                    <div class="policy-icon">
+
+                        <i data-lucide="coins"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>₱5 Daily Overdue Fine</h3>
+
+                        <p>
+                            Late returns incur a fine of
+                            five pesos per day, per book.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+
+    
+    
+    
+
+    <dialog class="modal"
+            id="return-confirmation-modal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2>Confirm Book Return</h2>
+
+                <button type="button"
+                        class="icon-button"
+                        id="close-return-modal"
+                        aria-label="Close confirmation">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <div class="modal-icon">
+
+                    <i data-lucide="book-check"></i>
+
+                </div>
+
+                <h3>Complete this return transaction?</h3>
+
+                <p>
+
+                    The book will be marked as returned
+                    and pushed onto the top of the stack.
+
+                </p>
+
+
+                <div class="modal-summary">
+
+                    <div class="summary-row">
+
+                        <span>Book Title</span>
+
+                        <strong id="modal-return-book">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Borrower</span>
+
+                        <strong id="modal-return-borrower">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Overdue Fine</span>
+
+                        <strong id="modal-return-fine">
+                            ₱0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Payment Status</span>
+
+                        <strong id="modal-return-payment">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Stack Operation</span>
+
+                        <strong>PUSH</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-outline"
+                        id="cancel-return-modal">
+
+                    Cancel
+
+                </button>
+
+
+                <button type="button"
+                        class="btn btn-primary"
+                        id="final-confirm-return">
+
+                    <i data-lucide="check"></i>
+
+                    Confirm Return
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+</div>
+
+{% endblock %}

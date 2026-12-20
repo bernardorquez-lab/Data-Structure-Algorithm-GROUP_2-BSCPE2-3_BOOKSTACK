@@ -1,0 +1,555 @@
+
+{% extends "base.html" %}
+
+{% block title %}About | BookStack{% endblock %}
+
+{% block content %}
+
+<div class="about-page">
+
+    
+    <section class="about-hero">
+
+        <i data-lucide="library-big"></i>
+
+        <h1>About BookStack.</h1>
+
+        <p>
+            A Stack-Based Returned Book Tracker for a
+            Public Library Returns Counter
+        </p>
+
+        <h3>Borrow. Return. Organize.</h3>
+
+        <span class="project-tag">
+            Data Structures and Algorithms Project
+        </span>
+
+    </section>
+
+
+    
+    <section class="about-card">
+
+        <div class="section-heading">
+            <i data-lucide="book-open"></i>
+            <h2>Project Overview</h2>
+        </div>
+
+        <p>
+            BookStack is a web-based library returns tracking
+            system designed to help public library staff
+            manage borrowing transactions, monitor returned
+            books, and organize books for reshelving.
+        </p>
+
+        <p>
+            The system utilizes the Stack Data Structure,
+            following the Last In, First Out (LIFO) principle,
+            where the most recently returned book is the
+            first book to be processed.
+        </p>
+
+        <p>
+            BookStack provides a centralized interface for
+            recording borrower information, tracking book
+            availability, and managing returned books without
+            requiring individual user accounts.
+        </p>
+
+    </section>
+
+
+    
+    <section class="about-feature-grid">
+
+        <article class="about-feature">
+
+            <i data-lucide="clipboard-list"></i>
+
+            <h3>Borrowing Records</h3>
+
+            <p>
+                Record the borrower's name, selected book,
+                and borrowing date and time.
+            </p>
+
+        </article>
+
+
+        <article class="about-feature">
+
+            <i data-lucide="book-plus"></i>
+
+            <h3>Book Returns</h3>
+
+            <p>
+                Record returned books and add them
+                to the top of the book stack.
+            </p>
+
+        </article>
+
+
+        <article class="about-feature">
+
+            <i data-lucide="layers"></i>
+
+            <h3>Stack Management</h3>
+
+            <p>
+                Organize returned books using the
+                Last In, First Out principle.
+            </p>
+
+        </article>
+
+
+        <article class="about-feature">
+
+            <i data-lucide="history"></i>
+
+            <h3>Transaction History</h3>
+
+            <p>
+                Monitor borrowing, returning, and
+                reshelving transactions.
+            </p>
+
+        </article>
+
+
+        <article class="about-feature">
+
+            <i data-lucide="library"></i>
+
+            <h3>Book Catalog</h3>
+
+            <p>
+                Browse book titles, categories, call
+                numbers, and assigned shelf locations.
+            </p>
+
+        </article>
+
+
+        <article class="about-feature">
+
+            <i data-lucide="palette"></i>
+
+            <h3>Customizable Interface</h3>
+
+            <p>
+                Personalize the workspace with multiple
+                color themes and light or dark mode.
+            </p>
+
+        </article>
+
+    </section>
+
+
+    
+    <section class="about-card">
+
+        <div class="section-heading">
+            <i data-lucide="target"></i>
+            <h2>Project Objectives</h2>
+        </div>
+
+        <ul class="objective-list">
+
+            <li>
+                Develop a stack-based system for
+                managing returned library books.
+            </li>
+
+            <li>
+                Demonstrate the practical application
+                of the Last In, First Out principle.
+            </li>
+
+            <li>
+                Provide an organized method of recording
+                borrowing and returning transactions.
+            </li>
+
+            <li>
+                Visualize the arrangement and current
+                capacity of the returned book stack.
+            </li>
+
+            <li>
+                Help library staff identify book
+                information and assigned shelf locations.
+            </li>
+
+            <li>
+                Maintain accessible records of
+                library transactions.
+            </li>
+
+            <li>
+                Create a responsive and user-friendly
+                interface for public library staff.
+            </li>
+
+        </ul>
+
+    </section>
+
+
+    
+    <section class="about-card">
+
+        <div class="section-heading">
+            <i data-lucide="layers"></i>
+            <h2>Stack Operations</h2>
+        </div>
+
+        <p>
+            BookStack applies the following operations
+            to manage the returned book stack.
+        </p>
+
+        <div class="operation-grid">
+
+            <article class="operation-card">
+
+                <i data-lucide="book-plus"></i>
+
+                <h3>PUSH</h3>
+
+                <p>
+                    Adds a newly returned book
+                    to the top of the stack.
+                </p>
+
+            </article>
+
+
+            <article class="operation-card">
+
+                <i data-lucide="eye"></i>
+
+                <h3>PEEK</h3>
+
+                <p>
+                    Displays the topmost book
+                    without removing it.
+                </p>
+
+            </article>
+
+
+            <article class="operation-card">
+
+                <i data-lucide="book-check"></i>
+
+                <h3>POP</h3>
+
+                <p>
+                    Removes the topmost book
+                    for processing and reshelving.
+                </p>
+
+            </article>
+
+
+            <article class="operation-card">
+
+                <i data-lucide="search"></i>
+
+                <h3>SEARCH</h3>
+
+                <p>
+                    Finds a specific book within
+                    the returned book stack.
+                </p>
+
+            </article>
+
+
+            <article class="operation-card">
+
+                <i data-lucide="hash"></i>
+
+                <h3>SIZE</h3>
+
+                <p>
+                    Determines the number of
+                    books currently in the stack.
+                </p>
+
+            </article>
+
+
+            <article class="operation-card">
+
+                <i data-lucide="archive"></i>
+
+                <h3>CAPACITY</h3>
+
+                <p>
+                    Monitors the available space
+                    in the 15-book stack.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    
+    <section class="about-card">
+
+        <div class="section-heading">
+            <i data-lucide="arrow-down-up"></i>
+            <h2>Last In, First Out (LIFO)</h2>
+        </div>
+
+        <p>
+            LIFO is a principle in which the last element
+            added to a stack is the first element removed.
+        </p>
+
+        <div class="lifo-demo">
+
+            <span class="lifo-label">
+                TOP — Next book to shelve
+            </span>
+
+            <div class="lifo-book lifo-top">
+                <i data-lucide="book"></i>
+                Book C — Last Returned
+            </div>
+
+            <div class="lifo-book">
+                <i data-lucide="book"></i>
+                Book B — Second Returned
+            </div>
+
+            <div class="lifo-book">
+                <i data-lucide="book"></i>
+                Book A — First Returned
+            </div>
+
+            <span class="lifo-label">
+                BOTTOM — First book returned
+            </span>
+
+        </div>
+
+        <p class="lifo-description">
+            Since Book C was returned last, it will be
+            the first book removed when the POP operation
+            is performed.
+        </p>
+
+    </section>
+
+
+    
+    <section class="about-card">
+
+        <div class="section-heading">
+            <i data-lucide="workflow"></i>
+            <h2>System Workflow</h2>
+        </div>
+
+        <div class="workflow-grid">
+
+            <article class="workflow-step">
+
+                <span class="step-number">01</span>
+
+                <i data-lucide="clipboard-list"></i>
+
+                <h3>Borrow</h3>
+
+                <p>
+                    Record the borrower's name, book,
+                    and borrowing date and time.
+                </p>
+
+            </article>
+
+
+            <article class="workflow-step">
+
+                <span class="step-number">02</span>
+
+                <i data-lucide="book-open"></i>
+
+                <h3>Return</h3>
+
+                <p>
+                    Locate the borrowing record and
+                    mark the book as returned.
+                </p>
+
+            </article>
+
+
+            <article class="workflow-step">
+
+                <span class="step-number">03</span>
+
+                <i data-lucide="layers"></i>
+
+                <h3>Stack</h3>
+
+                <p>
+                    Add the returned book to the
+                    top of the stack using PUSH.
+                </p>
+
+            </article>
+
+
+            <article class="workflow-step">
+
+                <span class="step-number">04</span>
+
+                <i data-lucide="book-check"></i>
+
+                <h3>Process</h3>
+
+                <p>
+                    Remove the topmost book using POP
+                    and return it to its assigned shelf.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    
+    <section class="about-card">
+
+        <div class="section-heading">
+            <i data-lucide="code-2"></i>
+            <h2>Technology Stack</h2>
+        </div>
+
+        <div class="technology-grid">
+
+            <div class="technology-item">
+                <h3>HTML5</h3>
+                <p>Page structure</p>
+            </div>
+
+            <div class="technology-item">
+                <h3>CSS3</h3>
+                <p>Interface styling</p>
+            </div>
+
+            <div class="technology-item">
+                <h3>JavaScript</h3>
+                <p>Frontend interactivity</p>
+            </div>
+
+            <div class="technology-item">
+                <h3>Python</h3>
+                <p>Application and stack logic</p>
+            </div>
+
+            <div class="technology-item">
+                <h3>Flask</h3>
+                <p>Web application framework</p>
+            </div>
+
+            <div class="technology-item">
+                <h3>Jinja2</h3>
+                <p>HTML template rendering</p>
+            </div>
+
+            <div class="technology-item">
+                <h3>Lucide</h3>
+                <p>Interface icons</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    
+    <section class="about-card">
+
+        <div class="section-heading">
+            <i data-lucide="users"></i>
+            <h2>Meet the Developers</h2>
+        </div>
+
+        <p>
+            BookStack was developed as an academic project
+            for Data Structures and Algorithms to demonstrate
+            the practical application of stack operations
+            in public library management.
+        </p>
+
+        <div class="developer-grid">
+
+            <article class="developer-card">
+
+                <div class="developer-avatar">
+                    <i data-lucide="user-round"></i>
+                </div>
+
+                <h3>Member Name</h3>
+                <p>Frontend Developer</p>
+
+            </article>
+
+
+            <article class="developer-card">
+
+                <div class="developer-avatar">
+                    <i data-lucide="user-round"></i>
+                </div>
+
+                <h3>Member Name</h3>
+                <p>Backend Developer</p>
+
+            </article>
+
+
+            <article class="developer-card">
+
+                <div class="developer-avatar">
+                    <i data-lucide="user-round"></i>
+                </div>
+
+                <h3>Member Name</h3>
+                <p>Project Member</p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    
+    <div class="about-footer">
+
+        <i data-lucide="library-big"></i>
+
+        <h3>BookStack.</h3>
+
+        <p>Version 1.0</p>
+
+        <p>Developed for Academic Purposes</p>
+
+    </div>
+
+</div>
+
+{% endblock %}
+ 

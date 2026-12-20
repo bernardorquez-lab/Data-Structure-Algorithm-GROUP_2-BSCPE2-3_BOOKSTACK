@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BookStack Public Library</title>
+</head>
+<body bgcolor="#703B4B" style="margin:0;padding:0;background-color:#703B4B;color:#27222a;font-family:Arial,Helvetica,sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#703B4B" style="width:100%;border-collapse:collapse;background-color:#703B4B;">
+    <tr>
+      <td align="center" style="padding:24px 12px;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:620px;border:1px solid #eadbd6;border-radius:14px;overflow:hidden;border-collapse:separate;border-spacing:0;background-color:#ffffff;">
+          <tr>
+            <td bgcolor="#fbf8f6" style="padding:22px 28px;background-color:#fbf8f6;color:#703B4B;font-family:Arial,Helvetica,sans-serif;border-radius:13px 13px 0 0;">
+              <div style="font-size:22px;font-weight:700;line-height:1.25;color:#703B4B;">BookStack.</div>
+              <div style="font-size:13px;line-height:1.4;margin-top:4px;color:#703B4B;">Public Library</div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:26px 28px;color:#27222a;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;">
+              <p style="margin:0 0 18px;">Hello {{ borrower_name }},</p>
+
+              {% if email_type == 'receipt' %}
+                <h1 style="margin:0 0 12px;color:#713b4b;font-size:22px;line-height:1.3;">Borrowing receipt</h1>
+                <p style="margin:0 0 18px;">Your borrowing transaction was recorded successfully. Keep this email for your records.</p>
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;margin:0 0 18px;">
+                  <tr><td width="38%" style="width:38%;padding:10px 8px;border-bottom:1px solid #eee;color:#746b71;vertical-align:top;">Transaction ID</td><td style="padding:10px 8px;border-bottom:1px solid #eee;font-weight:700;word-break:break-word;">{{ transaction_id }}</td></tr>
+                  <tr><td width="38%" style="width:38%;padding:10px 8px;border-bottom:1px solid #eee;color:#746b71;vertical-align:top;">Book</td><td style="padding:10px 8px;border-bottom:1px solid #eee;font-weight:700;">{{ book_title }}</td></tr>
+                  <tr><td width="38%" style="width:38%;padding:10px 8px;border-bottom:1px solid #eee;color:#746b71;vertical-align:top;">Borrowed</td><td style="padding:10px 8px;border-bottom:1px solid #eee;">{{ borrow_date }}{% if borrow_time %} at {{ borrow_time }}{% endif %}</td></tr>
+                  <tr><td width="38%" style="width:38%;padding:10px 8px;border-bottom:1px solid #eee;color:#746b71;vertical-align:top;">Due date</td><td style="padding:10px 8px;border-bottom:1px solid #eee;font-weight:700;">{{ due_date }}</td></tr>
+                </table>
+                <p style="margin:0 0 18px;">Please return the book by the due date. The overdue fine is ₱{{ daily_fine }} per day.</p>
+              {% elif email_type == 'return' %}
+                <h1 style="margin:0 0 12px;color:#713b4b;font-size:22px;line-height:1.3;">Book return confirmation</h1>
+                <p style="margin:0 0 18px;">Your book return was recorded successfully. Keep this email for your records.</p>
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;margin:0 0 18px;">
+                  <tr><td width="38%" style="width:38%;padding:10px 8px;border-bottom:1px solid #eee;color:#746b71;vertical-align:top;">Transaction ID</td><td style="padding:10px 8px;border-bottom:1px solid #eee;font-weight:700;word-break:break-word;">{{ transaction_id }}</td></tr>
+                  <tr><td width="38%" style="width:38%;padding:10px 8px;border-bottom:1px solid #eee;color:#746b71;vertical-align:top;">Book</td><td style="padding:10px 8px;border-bottom:1px solid #eee;font-weight:700;">{{ book_title }}</td></tr>
+                  <tr><td width="38%" style="width:38%;padding:10px 8px;border-bottom:1px solid #eee;color:#746b71;vertical-align:top;">Borrowed</td><td style="padding:10px 8px;border-bottom:1px solid #eee;">{{ borrow_date }}{% if borrow_time %} at {{ borrow_time }}{% endif %}</td></tr>
+                  <tr><td width="38%" style="width:38%;padding:10px 8px;border-bottom:1px solid #eee;color:#746b71;vertical-align:top;">Due date</td><td style="padding:10px 8px;border-bottom:1px solid #eee;">{{ due_date }}</td></tr>
+                  <tr><td width="38%" style="width:38%;padding:10px 8px;border-bottom:1px solid #eee;color:#746b71;vertical-align:top;">Returned</td><td style="padding:10px 8px;border-bottom:1px solid #eee;font-weight:700;">{{ return_date }}{% if return_time %} at {{ return_time }}{% endif %}</td></tr>
+                  <tr><td width="38%" style="width:38%;padding:10px 8px;border-bottom:1px solid #eee;color:#746b71;vertical-align:top;">Fine</td><td style="padding:10px 8px;border-bottom:1px solid #eee;">₱{{ fine_amount }}</td></tr>
+                  <tr><td width="38%" style="width:38%;padding:10px 8px;color:#746b71;vertical-align:top;">Payment status</td><td style="padding:10px 8px;font-weight:700;">{{ payment_status }}</td></tr>
+                </table>
+              {% elif email_type == 'due' %}
+                <h1 style="margin:0 0 12px;color:#713b4b;font-size:22px;line-height:1.3;">Book due today</h1>
+                <p style="margin:0 0 18px;">This is a reminder that the book below is due today. Please return it by the end of the day.</p>
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#f7efe9" style="width:100%;margin:0 0 18px;border-collapse:separate;border-spacing:0;background-color:#f7efe9;border-radius:8px;">
+                  <tr><td style="padding:16px;"><strong>{{ book_title }}</strong><br>Transaction {{ transaction_id }}<br>Due date: <strong>{{ due_date }}</strong></td></tr>
+                </table>
+                <p style="margin:0 0 18px;">Books returned after the due date incur a fine of ₱{{ daily_fine }} per day.</p>
+              {% else %}
+                <h1 style="margin:0 0 12px;color:#a33131;font-size:22px;line-height:1.3;">Overdue book reminder</h1>
+                <p style="margin:0 0 18px;">Our records show that the book below has not yet been returned. Please return it as soon as possible.</p>
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#fff3f1" style="width:100%;margin:0 0 18px;border-collapse:separate;border-spacing:0;background-color:#fff3f1;border-radius:8px;">
+                  <tr><td style="padding:16px;"><strong>{{ book_title }}</strong><br>Transaction {{ transaction_id }}<br>Due date: <strong>{{ due_date }}</strong><br>Days overdue: <strong>{{ overdue_days }}</strong><br>Estimated fine: <strong>₱{{ estimated_fine }}</strong></td></tr>
+                </table>
+                <p style="margin:0 0 18px;">The fine accrues at ₱{{ daily_fine }} per overdue day. This reminder will be sent daily while the transaction remains unreturned.</p>
+              {% endif %}
+
+              <p style="margin:0;">Thank you,<br><strong>BookStack. Public Library</strong></p>
+            </td>
+          </tr>
+          <tr>
+            <td bgcolor="#fbf8f6" style="padding:16px 28px;background-color:#fbf8f6;color:#746b71;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;border-radius:0 0 13px 13px;">
+              This is an automatic message from BookStack Public Library. Please do not reply to this email.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
