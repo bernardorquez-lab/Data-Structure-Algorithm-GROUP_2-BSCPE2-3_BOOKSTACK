@@ -87,7 +87,7 @@ Never share or upload your `.env` file.
 
 ## Running the Tests
 
-From the `DSA` folder:
+From the `Data-Structure-Algorithm-GROUP_2-BSCPE2-3_BOOKSTACK` folder:
 
 ```
 python -m unittest discover -s tests -v
